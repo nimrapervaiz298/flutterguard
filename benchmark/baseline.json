@@ -2,14 +2,14 @@
   "version": 1,
   "rules": {
     "firestore-rules/auth-only-write": {
-      "tp": 7,
+      "tp": 8,
       "fp": 0,
-      "unsure": 2
+      "unsure": 3
     },
     "firestore-rules/open-access": {
       "tp": 2,
-      "fp": 19,
-      "unsure": 1
+      "fp": 28,
+      "unsure": 2
     },
     "perf/firestore-query-without-limit": {
       "tp": 2,
