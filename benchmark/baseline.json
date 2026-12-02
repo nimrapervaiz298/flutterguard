@@ -8,7 +8,7 @@
     },
     "firestore-rules/open-access": {
       "tp": 2,
-      "fp": 28,
+      "fp": 20,
       "unsure": 2
     },
     "perf/firestore-query-without-limit": {

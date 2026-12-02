@@ -7,14 +7,14 @@ Projects measured: fyp, flutter-samples, chatdashboard, easyshop, collections, t
 | Rule | true | false | unsure | precision | precision on untuned projects |
 |---|---|---|---|---|---|
 | firestore-rules/auth-only-write | 8 | 0 | 3 | 100% (8 of 8) (few labels) | 100% (8 of 8) |
-| firestore-rules/open-access | 2 | 28 | 2 | 7% (2 of 30) | 7% (2 of 29) |
+| firestore-rules/open-access | 2 | 20 | 2 | 9% (2 of 22) | 10% (2 of 21) |
 | perf/firestore-query-without-limit | 2 | 2 | 0 | 50% (2 of 4) (few labels) | 50% (2 of 4) |
 | perf/firestore-unbounded-read | 20 | 16 | 4 | 56% (20 of 36) | 50% (16 of 32) |
 | perf/foreach-async-not-awaited | 4 | 0 | 0 | 100% (4 of 4) (few labels) | 100% (4 of 4) |
 | perf/sequential-await-in-loop | 10 | 6 | 2 | 63% (10 of 16) | 60% (9 of 15) |
 | secrets/hardcoded-secret | 6 | 0 | 1 | 100% (6 of 6) (few labels) | 100% (6 of 6) |
 
-- Labelled false alarms that no longer appear: 21
+- Labelled false alarms that no longer appear: 29
 - Labelled real problems that are no longer found: 0
 - Findings still waiting for a label: 0
 - Known bugs detected: 4 of 6
