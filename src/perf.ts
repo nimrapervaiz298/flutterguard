@@ -127,7 +127,7 @@ function firestoreReads(masked: string, original: string): PerfFinding[] {
     // masking keeps offsets, so the real collection name is read from the original text
     const name = original.slice(m.index).match(/^\.collection\s*\(\s*['"]([^'"]+)['"]/)?.[1];
     // users/<uid>/<small per-user list>: bounded by design (tuned after reviewer feedback)
-    if (name && /^(addresses|cart|favou?rites|wishlist)$/i.test(name) && /\.collection\s*\(\s*['"]users['"]\s*\)\s*\.(?:doc|document)\s*\((?=(?:[^()]|\([^()]*\))*(?:\buid\b|currentUser))(?:[^()]|\([^()]*\))*\)\s*$/.test(original.slice(Math.max(0, m.index - 300), m.index))) continue;
+    if (name && /^(addresses|favou?rites|wishlist)$/i.test(name) && /\.collection\s*\(\s*['"]users['"]\s*\)\s*\.(?:doc|document)\s*\((?=(?:[^()]|\([^()]*\))*(?:\buid\b|currentUser))(?:[^()]|\([^()]*\))*\)\s*$/.test(original.slice(Math.max(0, m.index - 300), m.index))) continue;
     if (FILTERS.test(seg)) {
       if (!NON_EQUALITY.test(seg) || SELECTIVE.test(seg)) continue; // only isEqualTo filters: small result, not reported
       out.push({

@@ -19,7 +19,7 @@ test("same with a field holding firestore and currentUser", () => {
     final snapshot = await _firestore
         .collection('users')
         .doc(FirebaseAuth.instance.currentUser!.uid)
-        .collection('cart')
+        .collection('wishlist')
         .get();`;
   assert.deepEqual(rules(code), []);
 });
