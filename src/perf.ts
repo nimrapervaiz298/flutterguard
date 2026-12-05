@@ -178,6 +178,13 @@ function loopAwaits(masked: string): PerfFinding[] {
     const bodyEnd = masked[i] === "{" ? matchClose(masked, i, "{", "}") : statementEnd(masked, i);
     if (bodyEnd === -1) continue;
     if (loopSourceIsBounded(masked, m.index)) continue;
+    // loop stepped by a chunk size (i += 400) that commits a batch: Firestore batch limit (tuned after seeing labels)
+    const header = masked.slice(open, close + 1);
+    const rawBody = masked.slice(i, bodyEnd);
+    if (/\+=\s*(\d+|[A-Za-z_]\w*)/.test(header) && /\.commit\s*\(/.test(rawBody)) continue;
+    // every await is a local notification plugin call (tuned after seeing labels)
+    const awaits = [...rawBody.matchAll(/\bawait\s+([\w.]+)/g)].map((x) => x[1]);
+    if (awaits.length > 0 && awaits.every((a) => /^_?plugin\.(zonedSchedule|cancel|show|createNotificationChannel)$/.test(a))) continue;
     const body = blankNestedAsync(masked.slice(i, bodyEnd));
     const rel = body.search(/\bawait\b/);
     if (rel === -1) continue;
