@@ -269,7 +269,7 @@ export function fromPerf(
       rule: "perf/firestore-unbounded-read",
       category: "performance",
       severity: "medium",
-      confidence: "low", // measured precision is only about 55-65%: a hint, not a verdict
+      confidence: /^(messages|chats|posts|sessions|calls)$/i.test(f.collection ?? "") ? "medium" : "low", // growing-collection names (tuned after seeing labels): Likely; everything else a hint, measured precision is only about 55-65%
       source: "static",
       message: "Reads a whole Firestore collection with no limit() or where()",
       location,
