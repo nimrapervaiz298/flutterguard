@@ -1,0 +1,85 @@
+{
+    "project":  "sealed7-parchipocket",
+    "labels":  [
+                   {
+                       "id":  "e8c63e61d29b",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/core/data/firestore_service.dart",
+                       "line":  546,
+                       "verdict":  "unsure",
+                       "note":  "[AI-suggested, author delegated] per-user claimedReceiptsIndex, whole get; receipts grow over time"
+                   },
+                   {
+                       "id":  "9943f4412773",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/core/data/firestore_service.dart",
+                       "line":  869,
+                       "verdict":  "unsure",
+                       "note":  "[AI-suggested, author delegated] per-user bills time series, orderBy createdAt, no limit; size depends on years of use"
+                   },
+                   {
+                       "id":  "6c4877ac3a12",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/core/data/firestore_service.dart",
+                       "line":  1158,
+                       "verdict":  "unsure",
+                       "note":  "[AI-suggested, author delegated] per-user expenses time series, orderBy createdAt, no limit; size depends on years of use"
+                   },
+                   {
+                       "id":  "b2fcf3d264d0",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/core/data/firestore_service.dart",
+                       "line":  1686,
+                       "verdict":  "unsure",
+                       "note":  "[AI-suggested, author delegated] per-user householdExpenses time series, orderBy createdAt, no limit"
+                   },
+                   {
+                       "id":  "225637bfebb5",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/core/data/firestore_service.dart",
+                       "line":  2004,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] per-user savedShops, small bookmark-type list"
+                   },
+                   {
+                       "id":  "26c7efc90bba",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/core/data/firestore_service.dart",
+                       "line":  601,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] loop over batches of 10, each batch already uses Future.wait (parallel inside)"
+                   },
+                   {
+                       "id":  "38210ba9e17f",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/core/notifications/notification_service.dart",
+                       "line":  153,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] creates one notification channel per category at startup, small fixed list, local setup"
+                   },
+                   {
+                       "id":  "e5ac5c296703",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/features/app_update/data/github_beta_release_repository.dart",
+                       "line":  27,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] release paging, next page only needed after checking the previous; rate-limit abort"
+                   },
+                   {
+                       "id":  "d3708a901e3e",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/features/app_update/data/github_beta_release_repository.dart",
+                       "line":  47,
+                       "verdict":  "unsure",
+                       "note":  "[AI-suggested, author delegated] one HTTP manifest fetch per published beta release in the loop (N+1), but 403/429 abort and highestVersion logic make sequential defensible"
+                   },
+                   {
+                       "id":  "89cbd0a4ded6",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/features/app_update/data/update_http.dart",
+                       "line":  115,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] redirect chain, each step depends on the previous"
+                   }
+               ]
+}

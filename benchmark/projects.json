@@ -28,5 +28,11 @@
   { "name": "sealed3-notes", "dir": "real-world/sealed3-notes", "labels": "sealed3-notes.labels.json", "tuned": false, "sealed": true, "rulesOnly": ["firestore-rules/"] },
   { "name": "sealed5-bloodapp", "dir": "real-world/sealed5-bloodapp", "labels": "sealed5-bloodapp.labels.json", "tuned": false, "sealed": true, "rulesOnly": ["firestore-rules/"] },
   { "name": "sealed5-rentit", "dir": "real-world/sealed5-rentit", "labels": "sealed5-rentit.labels.json", "tuned": false, "sealed": true, "rulesOnly": ["firestore-rules/"] },
-  { "name": "sealed6-chatforge", "dir": "real-world/sealed6-chatforge", "labels": "sealed6-chatforge.labels.json", "tuned": false, "sealed": true, "rulesOnly": ["firestore-rules/"] }
+  { "name": "sealed6-chatforge", "dir": "real-world/sealed6-chatforge", "labels": "sealed6-chatforge.labels.json", "tuned": false, "sealed": true, "rulesOnly": ["firestore-rules/"] },
+  { "name": "sealed7-attendance", "dir": "real-world/sealed7-attendance", "labels": "sealed7-attendance.labels.json", "tuned": false, "sealed": true },
+  { "name": "sealed7-hitian", "dir": "real-world/sealed7-hitian", "labels": "sealed7-hitian.labels.json", "tuned": false, "sealed": true },
+  { "name": "sealed7-parchipocket", "dir": "real-world/sealed7-parchipocket", "labels": "sealed7-parchipocket.labels.json", "tuned": false, "sealed": true },
+  { "name": "sealed7-teenancial", "dir": "real-world/sealed7-teenancial", "labels": "sealed7-teenancial.labels.json", "tuned": false, "sealed": true },
+  { "name": "sealed7-knote", "dir": "real-world/sealed7-knote", "labels": "sealed7-knote.labels.json", "tuned": false, "sealed": true },
+  { "name": "sealed7-lalo", "dir": "real-world/sealed7-lalo", "labels": "sealed7-lalo.labels.json", "tuned": false, "sealed": true }
 ]

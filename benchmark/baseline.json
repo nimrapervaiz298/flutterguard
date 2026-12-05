@@ -2,7 +2,7 @@
   "version": 1,
   "rules": {
     "firestore-rules/auth-only-write": {
-      "tp": 8,
+      "tp": 10,
       "fp": 0,
       "unsure": 3
     },
@@ -12,14 +12,14 @@
       "unsure": 2
     },
     "perf/firestore-query-without-limit": {
-      "tp": 2,
+      "tp": 3,
       "fp": 2,
-      "unsure": 0
+      "unsure": 1
     },
     "perf/firestore-unbounded-read": {
-      "tp": 20,
-      "fp": 16,
-      "unsure": 4
+      "tp": 22,
+      "fp": 18,
+      "unsure": 12
     },
     "perf/foreach-async-not-awaited": {
       "tp": 4,
@@ -28,12 +28,12 @@
     },
     "perf/sequential-await-in-loop": {
       "tp": 10,
-      "fp": 6,
-      "unsure": 2
+      "fp": 26,
+      "unsure": 7
     },
     "secrets/hardcoded-secret": {
       "tp": 6,
-      "fp": 0,
+      "fp": 3,
       "unsure": 1
     }
   }

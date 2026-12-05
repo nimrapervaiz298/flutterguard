@@ -1,0 +1,53 @@
+{
+    "project":  "sealed7-hitian",
+    "labels":  [
+                   {
+                       "id":  "64d63abcc6b6",
+                       "rule":  "perf/firestore-query-without-limit",
+                       "file":  "lib/chat_detail_page.dart",
+                       "line":  120,
+                       "verdict":  "true",
+                       "note":  "[AI-suggested, author delegated] group messages from join date onwards in a realtime listener, no limit, grows with chat history"
+                   },
+                   {
+                       "id":  "0ec7493baafa",
+                       "rule":  "perf/firestore-query-without-limit",
+                       "file":  "lib/chat_page.dart",
+                       "line":  217,
+                       "verdict":  "unsure",
+                       "note":  "[AI-suggested, author delegated] unread messages per group since lastRead, downloads full docs only to count; size depends on time away"
+                   },
+                   {
+                       "id":  "8e6029afbbcd",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/idea_feedback_page.dart",
+                       "line":  57,
+                       "verdict":  "unsure",
+                       "note":  "[AI-suggested, author delegated] criticisms of one idea, realtime listener, size depends on idea popularity"
+                   },
+                   {
+                       "id":  "8f29e31638c1",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/ideas_page.dart",
+                       "line":  45,
+                       "verdict":  "true",
+                       "note":  "[AI-suggested, author delegated] global ideas feed, realtime listener, orderBy but no limit, grows with every idea"
+                   },
+                   {
+                       "id":  "885d3dc3a46d",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/ideas_page.dart",
+                       "line":  203,
+                       "verdict":  "unsure",
+                       "note":  "[AI-suggested, author delegated] fallback listener on whole ideas collection, only used when the main stream errors; same collection as line 45"
+                   },
+                   {
+                       "id":  "c9c4d0543af8",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/ideas_page.dart",
+                       "line":  542,
+                       "verdict":  "true",
+                       "note":  "[AI-suggested, author delegated] one listener per idea card downloading all criticisms just to show a count"
+                   }
+               ]
+}

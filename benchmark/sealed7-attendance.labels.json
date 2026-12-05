@@ -1,0 +1,69 @@
+{
+    "project":  "sealed7-attendance",
+    "labels":  [
+                   {
+                       "id":  "6ef7c5cee225",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/core/data/firestore_employee_repository.dart",
+                       "line":  63,
+                       "verdict":  "unsure",
+                       "note":  "per-company teams list, realtime listener, size not verified"
+                   },
+                   {
+                       "id":  "23ab887823e2",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/core/data/firestore_employee_repository.dart",
+                       "line":  163,
+                       "verdict":  "false",
+                       "note":  "per-company teams list, read once on a rare action (deleteEmployee), size not verified"
+                   },
+                   {
+                       "id":  "3c69a1f539f8",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/core/data/firestore_employee_repository.dart",
+                       "line":  202,
+                       "verdict":  "unsure",
+                       "note":  "per-company deletedPeople, grows with every deleted employee, realtime listener; size depends on turnover"
+                   },
+                   {
+                       "id":  "4dc368027559",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/core/data/firestore_employee_repository.dart",
+                       "line":  216,
+                       "verdict":  "false",
+                       "note":  "per-company rates map, bounded by staff/team count, realtime listener, size not verified"
+                   },
+                   {
+                       "id":  "f47b18d0c12f",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/core/data/firestore_company_repository.dart",
+                       "line":  132,
+                       "verdict":  "false",
+                       "note":  "await _ownerPhone() is cached after the first call, no I/O per iteration; could be hoisted"
+                   },
+                   {
+                       "id":  "3b7728a89fc4",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/core/data/firestore_company_repository.dart",
+                       "line":  363,
+                       "verdict":  "false",
+                       "note":  "ordered teardown (closing flag, collections, company last), sequential on purpose"
+                   },
+                   {
+                       "id":  "c8c92ce5f313",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/core/location/maps_link.dart",
+                       "line":  51,
+                       "verdict":  "false",
+                       "note":  "redirect chain, each step depends on the previous"
+                   },
+                   {
+                       "id":  "d644f578d1fb",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/shared/widgets/location_prompt.dart",
+                       "line":  18,
+                       "verdict":  "false",
+                       "note":  "retry loop with user prompts, not independent"
+                   }
+               ]
+}

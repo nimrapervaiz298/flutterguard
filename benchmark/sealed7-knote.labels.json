@@ -1,0 +1,21 @@
+{
+    "project":  "sealed7-knote",
+    "labels":  [
+                   {
+                       "id":  "22f11ccb1278",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/data/services/firestore_service.dart",
+                       "line":  347,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] 500-write batch chunking (Firestore batch limit), sequential on purpose"
+                   },
+                   {
+                       "id":  "6f973813e6b7",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/data/services/reminder_service.dart",
+                       "line":  136,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] local zonedSchedule per task, no network I/O"
+                   }
+               ]
+}

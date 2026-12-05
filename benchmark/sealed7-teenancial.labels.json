@@ -1,0 +1,141 @@
+{
+    "project":  "sealed7-teenancial",
+    "labels":  [
+                   {
+                       "id":  "9db5770c33d2",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/repositories/auth_repository.dart",
+                       "line":  262,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] account teardown, ordered cleanup of chat sessions, rare action"
+                   },
+                   {
+                       "id":  "a49d6a65db68",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/repositories/category_repository.dart",
+                       "line":  201,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] 400-write batch chunking, Firestore batch limit, sequential on purpose"
+                   },
+                   {
+                       "id":  "b2831924ea33",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/repositories/contact_repository.dart",
+                       "line":  262,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] 400-write batch chunking, Firestore batch limit"
+                   },
+                   {
+                       "id":  "ddc0405e9de8",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/repositories/feen_chat_repository.dart",
+                       "line":  131,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] 400-write batch chunking for chat history delete"
+                   },
+                   {
+                       "id":  "0e277f0d9755",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/repositories/recurring_repository.dart",
+                       "line":  168,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] one transaction per template, wallet balance consistency needs order"
+                   },
+                   {
+                       "id":  "1eaaaa0d315b",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/repositories/recurring_repository.dart",
+                       "line":  213,
+                       "verdict":  "unsure",
+                       "note":  "[AI-suggested, author delegated] fsTx.get per due date inside a transaction; could be parallel, list small"
+                   },
+                   {
+                       "id":  "6c10cdce5c6e",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/repositories/transaction_repository.dart",
+                       "line":  35,
+                       "verdict":  "unsure",
+                       "note":  "[AI-suggested, author delegated] fsTx.get per affected wallet inside a transaction, independent docs, 1-3 wallets"
+                   },
+                   {
+                       "id":  "99d6b8901bc7",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/repositories/transaction_repository.dart",
+                       "line":  107,
+                       "verdict":  "unsure",
+                       "note":  "[AI-suggested, author delegated] fsTx.get per wallet inside a transaction, same shape as line 35"
+                   },
+                   {
+                       "id":  "029dd719e499",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/repositories/transaction_repository.dart",
+                       "line":  156,
+                       "verdict":  "unsure",
+                       "note":  "[AI-suggested, author delegated] fsTx.get per wallet inside a transaction, same shape as line 35"
+                   },
+                   {
+                       "id":  "64fc1c178191",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/services/gemini_service.dart",
+                       "line":  69,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] model fallback chain, next model only after the previous fails"
+                   },
+                   {
+                       "id":  "d5d7bd1bfe5a",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/services/notification_service.dart",
+                       "line":  206,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] cancel local notification per id, local plugin call, small list"
+                   },
+                   {
+                       "id":  "3293a3ff7e52",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/services/notification_service.dart",
+                       "line":  776,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] local zonedSchedule per date, no network I/O"
+                   },
+                   {
+                       "id":  "0545ae27493f",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/services/notification_service.dart",
+                       "line":  844,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] local zonedSchedule per loan, no network I/O"
+                   },
+                   {
+                       "id":  "7c31b7817806",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/services/notification_service.dart",
+                       "line":  896,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] local zonedSchedule per recurring item, no network I/O"
+                   },
+                   {
+                       "id":  "0c9b1729f6f0",
+                       "rule":  "secrets/hardcoded-secret",
+                       "file":  "dart_defines.example.json",
+                       "line":  2,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] placeholder text (Indonesian: put your Google AI Studio key here) in an example file, not a real key"
+                   },
+                   {
+                       "id":  "4dc9efcd003e",
+                       "rule":  "secrets/hardcoded-secret",
+                       "file":  "lib/config/app_routes.dart",
+                       "line":  9,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] route path constant named forgotPassword, not a secret"
+                   },
+                   {
+                       "id":  "47befcafd9eb",
+                       "rule":  "secrets/hardcoded-secret",
+                       "file":  "lib/config/app_routes.dart",
+                       "line":  19,
+                       "verdict":  "false",
+                       "note":  "[AI-suggested, author delegated] route path constant named gantiPassword, not a secret"
+                   }
+               ]
+}
