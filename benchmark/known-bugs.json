@@ -10,8 +10,8 @@
         "project":  "collections",
         "file":  "lib/cart_provider.dart",
         "description":  "decreaseQty reads the whole cart and updates docs.first instead of the document of the item (confirmed by reading the code, line 170; not reproduced in the running app)",
-        "rule":  null,
-        "origin":  "found by reading the code; no rule"
+        "rule":  "perf/first-doc-write-unfiltered",
+        "origin":  "rule written from this bug, not evidence of recall"
     },
     {
         "project":  "sealed-feelview",
