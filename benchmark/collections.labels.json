@@ -46,8 +46,8 @@
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/cart_provider.dart",
                        "line":  226,
-                       "verdict":  "unsure",
-                       "note":  "reorder loop; each addToCart changes local state, order may matter"
+                       "verdict":  "false",
+                       "note":  "reorder loop calls own async helper addToCart, which reads and writes shared _items (check-then-mutate); parallelizing would race. Relabeled from unsure after reading addToCart; project already seen, no improvement claim"
                    }
                ]
 }

@@ -28,8 +28,8 @@
     },
     "perf/sequential-await-in-loop": {
       "tp": 10,
-      "fp": 17,
-      "unsure": 7
+      "fp": 18,
+      "unsure": 6
     },
     "secrets/hardcoded-secret": {
       "tp": 6,
