@@ -2,7 +2,7 @@ import type { Command } from "commander";
 import path from "node:path";
 
 export type PerfFinding = {
-  rule: "firestore-unbounded-read" | "firestore-query-without-limit" | "sequential-await-in-loop" | "foreach-async-not-awaited";
+  rule: "firestore-unbounded-read" | "firestore-query-without-limit" | "sequential-await-in-loop" | "foreach-async-not-awaited" | "first-doc-write-unfiltered";
   severity: "warning" | "info";
   line: number;
   message: string;
@@ -217,9 +217,31 @@ function forEachAsync(masked: string): PerfFinding[] {
   }
   return out;
 }
+// A write on docs.first / docs[0] after a read with no where() and no limit(): the first document
+// is arbitrary, not the one the code means. Written from one example (collections cart_provider.dart),
+// precision unmeasured.
+function firstDocWrite(masked: string): PerfFinding[] {
+  const out: PerfFinding[] = [];
+  const re = /\.docs\s*(?:\.first|\[\s*0\s*\])\s*\.reference\s*\.(?:update|delete|set)\s*\(/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(masked)) !== null) {
+    const before = masked.slice(Math.max(0, m.index - 800), m.index);
+    const at = before.lastIndexOf(".collection");
+    if (at === -1) continue;
+    const seg = before.slice(at);
+    if (/\.where\s*\(/.test(seg) || /\.limit\s*\(/.test(seg)) continue;
+    out.push({
+      rule: "first-doc-write-unfiltered",
+      severity: "warning",
+      line: lineOf(masked, m.index),
+      message: "Writes to docs.first of a read that has no where() or limit(). The first document may not be the one meant.",
+    });
+  }
+  return out;
+}
 export function findPerfInText(text: string): PerfFinding[] {
   const masked = mask(text);
-  return [...firestoreReads(masked, text), ...loopAwaits(masked), ...forEachAsync(masked)].sort((a, b) => a.line - b.line);
+  return [...firestoreReads(masked, text), ...loopAwaits(masked), ...forEachAsync(masked), ...firstDocWrite(masked)].sort((a, b) => a.line - b.line);
 }
 
 export function registerPerf(

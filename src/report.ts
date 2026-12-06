@@ -307,7 +307,22 @@ export function fromPerf(
       why: "forEach ignores the Future returned by an async closure, so the code after it runs before the work inside is finished, even with await in front of forEach.",
       fix: "Use a for-in loop with await, or Future.wait(list.map((x) async { ... })).",
     });
-  }  return makeDiagnostic({
+  }
+  if (f.rule === "first-doc-write-unfiltered") {
+    return makeDiagnostic({
+      rule: "perf/first-doc-write-unfiltered",
+      category: "reliability",
+      severity: "low",
+      confidence: "low", // written from one example, precision unmeasured
+      source: "static",
+      message: "Writes to the first document of a query that has no where() or limit()",
+      location,
+      anchor: "first-doc-write",
+      why: "docs.first is whichever document the query returns first. Without where() the write can hit the wrong document.",
+      fix: "Filter the query with where() for the document you mean, or use its document id directly.",
+    });
+  }
+  return makeDiagnostic({
     rule: "perf/sequential-await-in-loop",
     category: "performance",
     severity: "low",
