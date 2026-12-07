@@ -2,7 +2,7 @@
     "project":  "sealed5-bloodapp",
     "labels":  [
                    {
-                       "id":  "f6e44a508f2e",
+                       "id":  "d1d5a21895c6",
                        "rule":  "firestore-rules/auth-only-write",
                        "file":  "firestore.rules",
                        "line":  31,
@@ -10,7 +10,7 @@
                        "note":  "users/{userId}: create is isAuthenticated() only, the path uid is not matched to request.auth.uid; update and delete check ownership; real risk depends on which fields create can set (role, verificationStatus), not visible in the part read; read from the rules text, not tested in the emulator; file was opened to label, so it is seen; lines 1-18 (helper functions) were not read"
                    },
                    {
-                       "id":  "d6e2d087e594",
+                       "id":  "5207fce4613d",
                        "rule":  "firestore-rules/auth-only-write",
                        "file":  "firestore.rules",
                        "line":  76,

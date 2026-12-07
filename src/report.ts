@@ -354,7 +354,7 @@ export function fromRules(
     message: open ? "Firestore rule allows everyone" : "Firestore rule only checks that the user is logged in",
     evidence: `allow ${f.methods.join(", ")}`,
     location,
-    anchor: f.methods.join(","),
+    anchor: `${f.block}|${f.methods.join(",")}`,
     why: f.message,
     fix: "Check ownership or membership in the rule, for example request.auth.uid == userId.",
   });

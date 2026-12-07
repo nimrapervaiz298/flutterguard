@@ -2,7 +2,7 @@
     "project":  "sealed-goexpress",
     "labels":  [
                    {
-                       "id":  "f6e44a508f2e",
+                       "id":  "4bf069ec5f37",
                        "rule":  "firestore-rules/auth-only-write",
                        "file":  "firestore.rules",
                        "line":  40,

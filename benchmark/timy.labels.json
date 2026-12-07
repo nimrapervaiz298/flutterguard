@@ -2,7 +2,7 @@
     "project":  "timy",
     "labels":  [
                    {
-                       "id":  "3a0ef1ec9749",
+                       "id":  "dc2b95f7773d",
                        "rule":  "firestore-rules/auth-only-write",
                        "file":  "firebase/firestore.rules",
                        "line":  8,
@@ -10,7 +10,7 @@
                        "note":  "any signed-in user can read and write every calendar document; no ownership check. Rule was written from this project, not evidence of precision"
                    },
                    {
-                       "id":  "1071382a68c4",
+                       "id":  "1a58f479213b",
                        "rule":  "firestore-rules/auth-only-write",
                        "file":  "firebase/firestore.rules",
                        "line":  33,

@@ -2,7 +2,7 @@
     "project":  "deshatan",
     "labels":  [
                    {
-                       "id":  "637afe1d3376",
+                       "id":  "f2e83d2ef395",
                        "rule":  "firestore-rules/open-access",
                        "file":  "firestore.rules",
                        "line":  31,
@@ -10,7 +10,7 @@
                        "note":  "public places directory, public read is the purpose; create requires signedIn and data validation"
                    },
                    {
-                       "id":  "f6d7f49e57ed",
+                       "id":  "434fa8f8098e",
                        "rule":  "firestore-rules/open-access",
                        "file":  "firestore.rules",
                        "line":  73,

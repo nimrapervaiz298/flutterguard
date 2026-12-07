@@ -2,7 +2,7 @@
     "project":  "sealed2-hotel",
     "labels":  [
                    {
-                       "id":  "f6e44a508f2e",
+                       "id":  "43cc9827ebcf",
                        "rule":  "firestore-rules/auth-only-write",
                        "file":  "firestore.rules",
                        "line":  130,
@@ -10,7 +10,7 @@
                        "note":  "booking_failures create is login-only, but it is best-effort diagnostics and read/update/delete are false; isSignedIn() definition not read"
                    },
                    {
-                       "id":  "c01251c60359",
+                       "id":  "b7a159c99cf9",
                        "rule":  "firestore-rules/auth-only-write",
                        "file":  "firestore.rules",
                        "line":  167,

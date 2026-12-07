@@ -2,7 +2,7 @@
     "project":  "shabuq",
     "labels":  [
                    {
-                       "id":  "637afe1d3376",
+                       "id":  "b0bf1e52dd74",
                        "rule":  "firestore-rules/open-access",
                        "file":  "firestore.rules",
                        "line":  712,

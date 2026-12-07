@@ -2,7 +2,7 @@
   "project": "sealed3-notes",
   "labels": [
     {
-      "id": "af5f5f0a02b2",
+      "id": "30af4b93d04d",
       "rule": "firestore-rules/auth-only-write",
       "file": "backend/firestore.rules",
       "line": 7,

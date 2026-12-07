@@ -2,7 +2,7 @@
     "project":  "sealed5-rentit",
     "labels":  [
                    {
-                       "id":  "637afe1d3376",
+                       "id":  "4c14e82dd053",
                        "rule":  "firestore-rules/open-access",
                        "file":  "firestore.rules",
                        "line":  59,
@@ -10,7 +10,7 @@
                        "note":  "listing_plans: commented admin-managed config, public read, write isAdmin(); read from the rules text, not tested in the emulator; file was opened to label, so it is seen"
                    },
                    {
-                       "id":  "f6d7f49e57ed",
+                       "id":  "81dd5caa5222",
                        "rule":  "firestore-rules/open-access",
                        "file":  "firestore.rules",
                        "line":  64,
@@ -18,7 +18,7 @@
                        "note":  "boost_plans: same admin-managed config block; read from the rules text, not tested in the emulator; file was opened to label, so it is seen"
                    },
                    {
-                       "id":  "7a81b832481a",
+                       "id":  "76e9e7a4d63b",
                        "rule":  "firestore-rules/open-access",
                        "file":  "firestore.rules",
                        "line":  69,
@@ -26,7 +26,7 @@
                        "note":  "categories: same admin-managed config block; read from the rules text, not tested in the emulator; file was opened to label, so it is seen"
                    },
                    {
-                       "id":  "ffec02815f05",
+                       "id":  "f86b4d37c5a5",
                        "rule":  "firestore-rules/open-access",
                        "file":  "firestore.rules",
                        "line":  74,
@@ -34,7 +34,7 @@
                        "note":  "boundaries: same admin-managed config block; read from the rules text, not tested in the emulator; file was opened to label, so it is seen"
                    },
                    {
-                       "id":  "718d5e755cf1",
+                       "id":  "d3b8a34cdd99",
                        "rule":  "firestore-rules/open-access",
                        "file":  "firestore.rules",
                        "line":  79,
@@ -42,7 +42,7 @@
                        "note":  "settings/{document=**}: public read under a recursive wildcard, write isAdmin(); what settings holds is not known, so intent is unclear; read from the rules text, not tested in the emulator; file was opened to label, so it is seen"
                    },
                    {
-                       "id":  "6579043f5fea",
+                       "id":  "5b106356d013",
                        "rule":  "firestore-rules/open-access",
                        "file":  "firestore.rules",
                        "line":  89,
@@ -50,7 +50,7 @@
                        "note":  "listings: comment says public read, owner creates inactive only; read from the rules text, not tested in the emulator; file was opened to label, so it is seen"
                    },
                    {
-                       "id":  "7040a89ad908",
+                       "id":  "fdf85dc058e7",
                        "rule":  "firestore-rules/open-access",
                        "file":  "firestore.rules",
                        "line":  127,
@@ -74,7 +74,7 @@
                        "note":  "cluster_tiles: same public-read server-write block; read from the rules text, not tested in the emulator; file was opened to label, so it is seen"
                    },
                    {
-                       "id":  "031b36de3fc3",
+                       "id":  "c928286d281b",
                        "rule":  "firestore-rules/open-access",
                        "file":  "firestore.rules",
                        "line":  275,

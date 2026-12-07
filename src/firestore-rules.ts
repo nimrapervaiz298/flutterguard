@@ -2,6 +2,7 @@ export type RulesFinding = {
   rule: "auth-only-write" | "open-access";
   line: number;
   methods: string[];
+  block: string;
   scope: "wide" | "narrow";
   message: string;
 };
@@ -77,6 +78,21 @@ function scopeAt(masked: string, idx: number): "wide" | "narrow" {
   return stack.some(Boolean) ? "wide" : "narrow";
 }
 
+// Path of the innermost "match <path> {" block around idx (for example "/listing_reviews/{reviewId}"), or "" outside any block.
+function blockPathAt(masked: string, idx: number): string {
+  const stack: { isMatch: boolean; path: string }[] = [];
+  const re = /\bmatch[ \t]+((?:[^{}\n]|\{[^{}\n]*\})*)\{|\{|\}/g;
+  const before = masked.slice(0, idx);
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(before)) !== null) {
+    if (m[0] === "}") stack.pop();
+    else if (m[0] === "{") stack.push({ isMatch: false, path: "" });
+    else stack.push({ isMatch: true, path: m[1].trim() });
+  }
+  for (let i = stack.length - 1; i >= 0; i--) if (stack[i].isMatch) return stack[i].path;
+  return "";
+}
+
 export function findRulesIssues(text: string): RulesFinding[] {
   const masked = maskComments(text);
   // helpers whose whole body is a login check, for example: function isSignedIn() { return request.auth != null; }
@@ -100,6 +116,7 @@ export function findRulesIssues(text: string): RulesFinding[] {
       if (!methods.some((x) => WRITE_METHODS.has(x)) && writesAreLocked(masked, m.index, adminHelpers)) continue;
       out.push({
         rule: "open-access",
+        block: blockPathAt(masked, m.index),
         line,
         methods,
         scope: scopeAt(masked, m.index),
@@ -112,6 +129,7 @@ export function findRulesIssues(text: string): RulesFinding[] {
     if (LOGIN_ONLY.test(cond) || (helperCall !== null && loginHelpers.has(helperCall[1]))) {
       out.push({
         rule: "auth-only-write",
+        block: blockPathAt(masked, m.index),
         line,
         methods,
         scope: scopeAt(masked, m.index),

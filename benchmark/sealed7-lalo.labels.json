@@ -2,7 +2,7 @@
     "project":  "sealed7-lalo",
     "labels":  [
                    {
-                       "id":  "f6e44a508f2e",
+                       "id":  "d1d5a21895c6",
                        "rule":  "firestore-rules/auth-only-write",
                        "file":  "firestore.rules",
                        "line":  6,
@@ -10,7 +10,7 @@
                        "note":  "[AI-suggested, author delegated] weak: users create is login-only, any user can create a profile doc under any userId; read/update/delete are owner-only. Read from rules text, not tested in the emulator"
                    },
                    {
-                       "id":  "28d9b50fc0f1",
+                       "id":  "76fe081f698b",
                        "rule":  "firestore-rules/auth-only-write",
                        "file":  "firestore.rules",
                        "line":  10,

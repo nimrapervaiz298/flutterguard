@@ -2,7 +2,7 @@
     "project":  "sealed-feelview",
     "labels":  [
                    {
-                       "id":  "c26d3b5a5f87",
+                       "id":  "fe8fefd5272e",
                        "rule":  "firestore-rules/open-access",
                        "file":  "firestore.rules",
                        "line":  8,

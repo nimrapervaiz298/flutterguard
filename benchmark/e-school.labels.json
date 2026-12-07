@@ -2,7 +2,7 @@
     "project":  "e-school",
     "labels":  [
                    {
-                       "id":  "d49752545eec",
+                       "id":  "b7abb659169d",
                        "rule":  "firestore-rules/auth-only-write",
                        "file":  "Functions/TypeScript/firestore.rules",
                        "line":  6,
@@ -10,7 +10,7 @@
                        "note":  "match /{document=**}: any signed-in user can write everything. Line 5 \u0027allow read;\u0027 (public read of all data) is not flagged by the rule (recall gap). File is under Functions/TypeScript, may not be the deployed rules"
                    },
                    {
-                       "id":  "33ee9bb0e103",
+                       "id":  "e55a1bdca3a6",
                        "rule":  "firestore-rules/open-access",
                        "file":  "Functions/TypeScript/firestore.rules",
                        "line":  5,
