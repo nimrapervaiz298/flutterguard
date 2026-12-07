@@ -42,6 +42,8 @@ export interface Evaluation {
   rules: RuleResult[];
   lostTrue: string[];
   resolvedFalse: number;
+  moved: string[];
+  lineShifted: string[];
   unlabeled: { project: string; rule: string; file: string; line: number }[];
   unmeasured: string[];
   known: { total: number; detected: number; missed: string[]; gaps: string[] };
@@ -86,6 +88,8 @@ export function evaluate(inputs: ProjectInput[], known: KnownBug[]): Evaluation 
 
   const lostTrue: string[] = [];
   let resolvedFalse = 0;
+  const moved: string[] = [];
+  const lineShifted: string[] = [];
   const unlabeled: Evaluation["unlabeled"] = [];
   const seenRules = new Set<string>();
 
@@ -99,6 +103,14 @@ export function evaluate(inputs: ProjectInput[], known: KnownBug[]): Evaluation 
         if (l.verdict === "true") lostTrue.push(`${inp.entry.name}: ${l.file}:${l.line} (${l.rule})`);
         else if (l.verdict === "false") resolvedFalse++;
         continue;
+      }
+      const live = present.get(l.id)!;
+      if (live.rule !== l.rule || posix(live.location?.file ?? "") !== posix(l.file)) {
+        moved.push(`${inp.entry.name}: label ${l.file}:${l.line} (${l.rule}, ${l.verdict}) but its id is now on ${live.location?.file}:${live.location?.line} (${live.rule})`);
+        continue;
+      }
+      if (live.location?.line !== l.line) {
+        lineShifted.push(`${inp.entry.name}: label ${l.file}:${l.line} (${l.rule}), finding is now at line ${live.location?.line}`);
       }
       const r = ruleOf(l.rule);
       bump(r.all, l.verdict);
@@ -143,6 +155,8 @@ export function evaluate(inputs: ProjectInput[], known: KnownBug[]): Evaluation 
     rules: [...byRule.values()].sort((a, b) => a.rule.localeCompare(b.rule)),
     lostTrue,
     resolvedFalse,
+    moved,
+    lineShifted,
     unlabeled,
     unmeasured: [...seenRules].filter((r) => !labeledRules.has(r)).sort(),
     known: knownResult,
@@ -152,6 +166,7 @@ export function evaluate(inputs: ProjectInput[], known: KnownBug[]): Evaluation 
 /** Regressions make the command exit with 1. Improvements are only reported. */
 export function compare(ev: Evaluation, base: Baseline | null): { regressions: string[]; improvements: string[] } {
   const regressions = ev.lostTrue.map((s) => `a finding labelled as a real problem is no longer found: ${s}`);
+  for (const m of ev.moved ?? []) regressions.push(`a label now sits on a different finding: ${m}`);
   const improvements: string[] = [];
   if (!base) return { regressions, improvements };
   for (const [rule, b] of Object.entries(base.rules)) {
@@ -288,6 +303,10 @@ export function registerAccuracy(program: Command, deps: ReportDeps): void {
           console.log(`Known bugs detected: ${ev.known.detected} of ${ev.known.total}`);
           ev.known.missed.forEach((m) => console.log(`  missed: ${m}`));
           ev.known.gaps.forEach((g) => console.log(`  gap (no rule yet): ${g}`));
+          console.log(`Labels whose finding moved to another line (id still matches): ${ev.lineShifted.length}`);
+          ev.lineShifted.slice(0, 5).forEach((s) => console.log(`  ${s}`));
+          console.log(`Labels that now sit on a different finding (counted as a regression): ${ev.moved.length}`);
+          ev.moved.slice(0, 5).forEach((s) => console.log(`  ${s}`));
           console.log(`Findings still waiting for a label: ${ev.unlabeled.length}`);
           ev.unlabeled.slice(0, 10).forEach((u) => console.log(`  ${u.project}: ${u.rule} ${u.file}:${u.line}`));
           if (ev.unmeasured.length) console.log(`Rules with no labels (accuracy unknown): ${ev.unmeasured.join(", ")}`);
