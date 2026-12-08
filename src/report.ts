@@ -274,7 +274,7 @@ export function fromPerf(
       message: "Reads a whole Firestore collection with no limit() or where()",
       location,
       evidence: f.collection ? `collection: ${f.collection}` : undefined,
-      anchor: f.collection ?? "unknown-collection",
+      anchor: `${f.collection ?? "unknown-collection"}|${f.anchorText ?? ""}`,
       why: "Cost and load time grow with the size of the collection.",
       fix: "Add limit() or where(), or read once and cache the result.",
     });
@@ -289,7 +289,7 @@ export function fromPerf(
       message: "Firestore query has where() but no limit()",
       location,
       evidence: f.collection ? `collection: ${f.collection}` : undefined,
-      anchor: f.collection ?? "unknown-collection",
+      anchor: `${f.collection ?? "unknown-collection"}|${f.anchorText ?? ""}`,
       why: "where() filters documents but does not cap how many come back. If many documents can match, cost and load time grow.",
       fix: "Add limit() if the screen only needs the first N results, or paginate.",
     });
@@ -303,7 +303,7 @@ export function fromPerf(
       source: "static",
       message: "forEach does not wait for an async closure",
       location,
-      anchor: "foreach-async",
+      anchor: f.anchorText ?? "foreach-async",
       why: "forEach ignores the Future returned by an async closure, so the code after it runs before the work inside is finished, even with await in front of forEach.",
       fix: "Use a for-in loop with await, or Future.wait(list.map((x) async { ... })).",
     });
@@ -317,7 +317,7 @@ export function fromPerf(
       source: "static",
       message: "Writes to the first document of a query that has no where() or limit()",
       location,
-      anchor: "first-doc-write",
+      anchor: f.anchorText ?? "first-doc-write",
       why: "docs.first is whichever document the query returns first. Without where() the write can hit the wrong document.",
       fix: "Filter the query with where() for the document you mean, or use its document id directly.",
     });
@@ -330,7 +330,7 @@ export function fromPerf(
     source: "static",
     message: "await inside a loop runs iterations one after another",
     location,
-    anchor: "loop",
+    anchor: f.anchorText ?? "loop",
     why: "If the iterations are independent, running them together is faster.",
     fix: "Consider Future.wait() when iterations do not depend on each other.",
   });

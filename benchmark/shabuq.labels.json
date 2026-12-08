@@ -10,7 +10,7 @@
                        "note":  "help, terms and privacy pages, public read intended; write limited to isSuperAdmin()"
                    },
                    {
-                       "id":  "62fb6308a716",
+                       "id":  "e1c5fb91c289",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/screens/profile_screen.dart",
                        "line":  178,
@@ -18,7 +18,7 @@
                        "note":  "per-user coupons subcollection, small list"
                    },
                    {
-                       "id":  "9c658cb81698",
+                       "id":  "5022139ae2a4",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/screens/promotions_screen.dart",
                        "line":  59,
@@ -26,7 +26,7 @@
                        "note":  "per-user coupons subcollection, small list"
                    },
                    {
-                       "id":  "6093f44f80f6",
+                       "id":  "de8b6b853f98",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/services/account_service.dart",
                        "line":  33,
@@ -34,7 +34,7 @@
                        "note":  "account deletion needs every coupon of this one user (batch delete)"
                    },
                    {
-                       "id":  "f4fcadf89035",
+                       "id":  "0a574549bf23",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/services/admin_service.dart",
                        "line":  72,
@@ -42,7 +42,7 @@
                        "note":  "realtime listener on the whole users collection, no limit"
                    },
                    {
-                       "id":  "6bf58aae9ca7",
+                       "id":  "4719cd144776",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/services/admin_service.dart",
                        "line":  76,
@@ -50,7 +50,7 @@
                        "note":  "admins list is small (staff); size not verified"
                    },
                    {
-                       "id":  "a0611a8f1f79",
+                       "id":  "dbeb3b11018b",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/services/promo_code_service.dart",
                        "line":  10,
@@ -58,7 +58,7 @@
                        "note":  "promo codes: admin screen needs all of them; size not verified"
                    },
                    {
-                       "id":  "15ad7de8f8b3",
+                       "id":  "e4505b264de3",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/services/shop_service.dart",
                        "line":  14,
@@ -66,7 +66,7 @@
                        "note":  "shops list size depends on the deployment; not verified"
                    },
                    {
-                       "id":  "37bd1623b692",
+                       "id":  "222d47e6418c",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/screens/banner_admin.dart",
                        "line":  73,
@@ -74,7 +74,7 @@
                        "note":  "fixed 2-item list, order of saves may matter"
                    },
                    {
-                       "id":  "aabc16bf0323",
+                       "id":  "db52a9a96c78",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/services/admin_service.dart",
                        "line":  278,
@@ -82,7 +82,7 @@
                        "note":  "closeQueue per queue id, looks independent; closeQueue body not read, weak label"
                    },
                    {
-                       "id":  "7c30ff685a20",
+                       "id":  "30f89f5c8fba",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/services/coupon_service.dart",
                        "line":  88,

@@ -2,7 +2,7 @@
     "project":  "medical",
     "labels":  [
                    {
-                       "id":  "c9d23083e647",
+                       "id":  "f8445cd4648b",
                        "rule":  "perf/firestore-query-without-limit",
                        "file":  "lib/database.dart",
                        "line":  39,
@@ -10,7 +10,7 @@
                        "note":  "prefix search with two range filters on lastName, no limit; a short search string matches many doctors"
                    },
                    {
-                       "id":  "f10dbffd5bbc",
+                       "id":  "380fb12265b3",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/database.dart",
                        "line":  6,
@@ -18,7 +18,7 @@
                        "note":  "whole global doctors catalog ordered by rank, no limit; a paginated variant exists in the same file"
                    },
                    {
-                       "id":  "03e839dc5d08",
+                       "id":  "fba5b5c9aad0",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/database.dart",
                        "line":  60,

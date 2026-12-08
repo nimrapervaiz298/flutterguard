@@ -2,7 +2,7 @@
     "project":  "sealed7-teenancial",
     "labels":  [
                    {
-                       "id":  "9db5770c33d2",
+                       "id":  "49df4028c5b5",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/repositories/auth_repository.dart",
                        "line":  262,
@@ -34,7 +34,7 @@
                        "note":  "[AI-suggested, author delegated] 400-write batch chunking for chat history delete"
                    },
                    {
-                       "id":  "0e277f0d9755",
+                       "id":  "268f591bf0f4",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/repositories/recurring_repository.dart",
                        "line":  168,
@@ -42,7 +42,7 @@
                        "note":  "[AI-suggested, author delegated] one transaction per template, wallet balance consistency needs order"
                    },
                    {
-                       "id":  "1eaaaa0d315b",
+                       "id":  "629bba5e3856",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/repositories/recurring_repository.dart",
                        "line":  213,
@@ -50,7 +50,7 @@
                        "note":  "[AI-suggested, author delegated] fsTx.get per due date inside a transaction; could be parallel, list small"
                    },
                    {
-                       "id":  "6c10cdce5c6e",
+                       "id":  "dc1fd73b2d2b",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/repositories/transaction_repository.dart",
                        "line":  35,
@@ -58,7 +58,7 @@
                        "note":  "[AI-suggested, author delegated] fsTx.get per affected wallet inside a transaction, independent docs, 1-3 wallets"
                    },
                    {
-                       "id":  "99d6b8901bc7",
+                       "id":  "2d52baa19a00",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/repositories/transaction_repository.dart",
                        "line":  107,
@@ -66,7 +66,7 @@
                        "note":  "[AI-suggested, author delegated] fsTx.get per wallet inside a transaction, same shape as line 35"
                    },
                    {
-                       "id":  "029dd719e499",
+                       "id":  "b0fb3bc68eb2",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/repositories/transaction_repository.dart",
                        "line":  156,
@@ -74,7 +74,7 @@
                        "note":  "[AI-suggested, author delegated] fsTx.get per wallet inside a transaction, same shape as line 35"
                    },
                    {
-                       "id":  "64fc1c178191",
+                       "id":  "151a7a355738",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/services/gemini_service.dart",
                        "line":  69,

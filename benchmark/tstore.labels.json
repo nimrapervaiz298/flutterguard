@@ -2,7 +2,7 @@
     "project":  "tstore",
     "labels":  [
                    {
-                       "id":  "0a34d267df46",
+                       "id":  "100fd454b8a4",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/features/chat/data/repositories/chat_repository_impl.dart",
                        "line":  121,

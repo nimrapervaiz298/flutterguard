@@ -2,7 +2,7 @@
     "project":  "mini-project-2",
     "labels":  [
                    {
-                       "id":  "a3612ab3e795",
+                       "id":  "829e1869238b",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/FriendsPage.dart",
                        "line":  36,
@@ -10,7 +10,7 @@
                        "note":  "one user\u0027s pending requests, per-user list; read only to count them"
                    },
                    {
-                       "id":  "5872dc81f036",
+                       "id":  "0a3a48bede97",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/FriendsPage.dart",
                        "line":  45,
@@ -18,7 +18,7 @@
                        "note":  "one user\u0027s friends, per-user list (size not verified)"
                    },
                    {
-                       "id":  "9bab54caaf19",
+                       "id":  "90d34f76c94e",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/meetup.dart",
                        "line":  28,
@@ -26,7 +26,7 @@
                        "note":  "one user\u0027s meets, per-user list"
                    },
                    {
-                       "id":  "e67f6a69165b",
+                       "id":  "90796604b325",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/requests.dart",
                        "line":  18,
@@ -34,7 +34,7 @@
                        "note":  "one user\u0027s requests, per-user list"
                    },
                    {
-                       "id":  "c10693d7cb1e",
+                       "id":  "8a32bdc5d33c",
                        "rule":  "perf/foreach-async-not-awaited",
                        "file":  "lib/FriendsPage.dart",
                        "line":  48,
@@ -42,7 +42,7 @@
                        "note":  "forEach with async closure that awaits a Firestore read and fills info; done = 1 is set right after, without waiting"
                    },
                    {
-                       "id":  "c104131d3a85",
+                       "id":  "d85a71ead774",
                        "rule":  "perf/foreach-async-not-awaited",
                        "file":  "lib/MapsPage.dart",
                        "line":  103,
@@ -50,7 +50,7 @@
                        "note":  "forEach async fills info from Firestore reads; filterDuplicates() and return run before the reads finish"
                    },
                    {
-                       "id":  "49ec81b91a46",
+                       "id":  "6fd5bfa07d20",
                        "rule":  "perf/foreach-async-not-awaited",
                        "file":  "lib/newschedule.dart",
                        "line":  92,

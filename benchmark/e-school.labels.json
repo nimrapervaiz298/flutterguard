@@ -18,7 +18,7 @@
                        "note":  "allow read; under match /{document=**}: the whole database is publicly readable without login. Rule fix was written from this project, so not evidence of precision. File is under Functions/TypeScript, may not be the deployed rules"
                    },
                    {
-                       "id":  "e82b07b2e225",
+                       "id":  "a6b731b19dd6",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/core/services/ChatServices.dart",
                        "line":  92,
@@ -26,7 +26,7 @@
                        "note":  "one profile read per parent reference (N+1), independent; list is small in practice"
                    },
                    {
-                       "id":  "d5f5cfaba102",
+                       "id":  "d8c657038fb5",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/core/services/ProfileServices.dart",
                        "line":  166,
@@ -34,7 +34,7 @@
                        "note":  "one profile read per child id (N+1), independent; list is small in practice"
                    },
                    {
-                       "id":  "32acb7a22010",
+                       "id":  "74ad9bb2df6f",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/core/viewmodel/QuizStateModel.dart",
                        "line":  94,
@@ -42,7 +42,7 @@
                        "note":  "awaits a PageController animation per page, no I/O, order matters"
                    },
                    {
-                       "id":  "ed0563c3ece2",
+                       "id":  "c911c9b86558",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/core/services/ChatServices.dart",
                        "line":  122,

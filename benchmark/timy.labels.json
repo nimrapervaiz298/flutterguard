@@ -18,7 +18,7 @@
                        "note":  "create only checks login, not that userId matches the caller; read of all users may be intentional (author TODO). Rule was written from this project, not evidence of precision"
                    },
                    {
-                       "id":  "bd868c301094",
+                       "id":  "28a8975731a7",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/data/channel_repository.dart",
                        "line":  137,
@@ -42,7 +42,7 @@
                        "note":  "arrayContains groupId: only the members of one group, small result"
                    },
                    {
-                       "id":  "35e969ac2865",
+                       "id":  "33c7b961426c",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/data/channel_repository.dart",
                        "line":  43,
@@ -50,7 +50,7 @@
                        "note":  "channels of one group in a realtime listener: a small set by design (judgement call)"
                    },
                    {
-                       "id":  "05cadac941a0",
+                       "id":  "942d34800134",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/data/message_repository.dart",
                        "line":  39,

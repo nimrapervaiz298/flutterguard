@@ -26,7 +26,7 @@
                        "note":  "documentId equality + limit(1), at most 1 doc"
                    },
                    {
-                       "id":  "b5e956701adb",
+                       "id":  "8f6a1dcdc5f2",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/state/likes/providers/like_dislike_post_provider.dart",
                        "line":  28,
@@ -42,7 +42,7 @@
                        "note":  "documentId equality + limit(1), at most 1 doc"
                    },
                    {
-                       "id":  "7dcafec20edc",
+                       "id":  "f457a9573349",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/state/posts/providers/all_post_provider.dart",
                        "line":  17,
@@ -50,7 +50,7 @@
                        "note":  "all posts in a realtime listener, no limit"
                    },
                    {
-                       "id":  "d68efe95a1c6",
+                       "id":  "99b9b9030878",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/state/posts/providers/posts_by_search_term_provider.dart",
                        "line":  19,

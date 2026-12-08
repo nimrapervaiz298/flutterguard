@@ -2,7 +2,7 @@
     "project":  "fyp",
     "labels":  [
                    {
-                       "id":  "b067afed1281",
+                       "id":  "7ef36bd2ca84",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/services/embedding_service.dart",
                        "line":  94,
@@ -10,7 +10,7 @@
                        "note":  "whole collection downloaded on every search"
                    },
                    {
-                       "id":  "73595d6e91f9",
+                       "id":  "853700b3ec5f",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/services/embedding_service.dart",
                        "line":  141,
@@ -18,7 +18,7 @@
                        "note":  "whole collection downloaded on every product page"
                    },
                    {
-                       "id":  "dcc4b394acc9",
+                       "id":  "6376dd7dd5fc",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/services/recommendation_service.dart",
                        "line":  50,
@@ -26,7 +26,7 @@
                        "note":  "whole collection downloaded for recommendations"
                    },
                    {
-                       "id":  "0cf3195ffa5d",
+                       "id":  "83dd7a946670",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/screens/checkout/checkout_screen.dart",
                        "line":  457,
@@ -34,7 +34,7 @@
                        "note":  "per-item order writes, one by one; parallel is not obviously safe (partial failure)"
                    },
                    {
-                       "id":  "0885d43220a7",
+                       "id":  "17abb454b574",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/services/recommendation_service.dart",
                        "line":  31,
@@ -42,7 +42,7 @@
                        "note":  "5 independent document reads, could run in parallel"
                    },
                    {
-                       "id":  "094aed49c401",
+                       "id":  "7c86e704440e",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/screens/admin/notification/SupportMessages_screen.dart",
                        "line":  22,

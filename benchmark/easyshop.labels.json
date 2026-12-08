@@ -2,7 +2,7 @@
   "project": "easyshop",
   "labels": [
     {
-      "id": "42c45323f595",
+      "id": "ca4a55f36a32",
       "rule": "perf/firestore-unbounded-read",
       "file": "lib/repositories/cloud_functions.dart",
       "line": 46,
@@ -10,7 +10,7 @@
       "note": "all products of a category, grows with the catalog"
     },
     {
-      "id": "65889aa18686",
+      "id": "545f233fc169",
       "rule": "perf/firestore-unbounded-read",
       "file": "lib/repositories/cloud_functions.dart",
       "line": 71,
@@ -18,7 +18,7 @@
       "note": "one user's cart, naturally small"
     },
     {
-      "id": "33108cb456d4",
+      "id": "144a6d7edf87",
       "rule": "perf/firestore-unbounded-read",
       "file": "lib/repositories/cloud_functions.dart",
       "line": 85,
@@ -26,7 +26,7 @@
       "note": "one user's favourites, per-user list"
     },
     {
-      "id": "4d231fa6b7df",
+      "id": "3d1f486a0c8b",
       "rule": "perf/firestore-unbounded-read",
       "file": "lib/repositories/cloud_functions.dart",
       "line": 93,
@@ -34,7 +34,7 @@
       "note": "checkout must process every cart item"
     },
     {
-      "id": "e77602f2913e",
+      "id": "70974df222a9",
       "rule": "perf/foreach-async-not-awaited",
       "file": "lib/repositories/cloud_functions.dart",
       "line": 94,

@@ -2,7 +2,7 @@
     "project":  "starter-arch",
     "labels":  [
                    {
-                       "id":  "2beb6491e07d",
+                       "id":  "88e80c67fff4",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/src/features/jobs/data/jobs_repository.dart",
                        "line":  41,

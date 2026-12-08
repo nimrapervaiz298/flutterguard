@@ -10,7 +10,7 @@
                        "note":  "two participant equality filters for one pair of users; code uses docs[0]"
                    },
                    {
-                       "id":  "aa94f03fc53b",
+                       "id":  "a6644de1c7b7",
                        "rule":  "perf/firestore-query-without-limit",
                        "file":  "lib/screens/search_screen.dart",
                        "line":  123,
@@ -18,7 +18,7 @@
                        "note":  "equality filter on userName plus isNotEqualTo: small result, the rule counted it as a non-equality query"
                    },
                    {
-                       "id":  "3cba967da7a5",
+                       "id":  "6bed9f3a5c0b",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/screens/chat_room.dart",
                        "line":  154,

@@ -7,6 +7,7 @@ export type PerfFinding = {
   line: number;
   message: string;
   collection?: string;
+  anchorText?: string; // normalized text of the finding line, used for the stable id
 };
 
 /**
@@ -241,7 +242,10 @@ function firstDocWrite(masked: string): PerfFinding[] {
 }
 export function findPerfInText(text: string): PerfFinding[] {
   const masked = mask(text);
-  return [...firestoreReads(masked, text), ...loopAwaits(masked), ...forEachAsync(masked), ...firstDocWrite(masked)].sort((a, b) => a.line - b.line);
+  const lines = text.split(/\r?\n/);
+  const found = [...firestoreReads(masked, text), ...loopAwaits(masked), ...forEachAsync(masked), ...firstDocWrite(masked)].sort((a, b) => a.line - b.line);
+  for (const f of found) f.anchorText = (lines[f.line - 1] ?? "").replace(/\s+/g, " ").trim();
+  return found;
 }
 
 export function registerPerf(

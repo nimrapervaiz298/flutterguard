@@ -2,7 +2,7 @@
     "project":  "pinball",
     "labels":  [
                    {
-                       "id":  "a96de404c404",
+                       "id":  "01967cffb175",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "packages/leaderboard_repository/lib/src/leaderboard_repository.dart",
                        "line":  54,
@@ -10,7 +10,7 @@
                        "note":  "reads the whole leaderboard ordered by score, but only index 9 is used; limit(10) would be enough"
                    },
                    {
-                       "id":  "3e28d6f8ee76",
+                       "id":  "cddef93c743b",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/game/components/backbox/displays/initials_input_display.dart",
                        "line":  57,
@@ -18,7 +18,7 @@
                        "note":  "fixed 3 iterations, local Flame component add, no I/O, order matters"
                    },
                    {
-                       "id":  "4b39eb186ef7",
+                       "id":  "21823b7e3749",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "packages/pinball_components/lib/src/components/error_component.dart",
                        "line":  83,
