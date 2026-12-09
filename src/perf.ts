@@ -8,6 +8,7 @@ export type PerfFinding = {
   message: string;
   collection?: string;
   anchorText?: string; // normalized text of the finding line, used for the stable id
+  earlyExit?: string[]; // return / break found in the loop body (sequential-await-in-loop only), data only
 };
 
 /**
@@ -187,6 +188,7 @@ function loopAwaits(masked: string): PerfFinding[] {
     const awaits = [...rawBody.matchAll(/\bawait\s+([\w.]+)/g)].map((x) => x[1]);
     if (awaits.length > 0 && awaits.every((a) => /^_?plugin\.(zonedSchedule|cancel|show|createNotificationChannel)$/.test(a))) continue;
     const body = blankNestedAsync(masked.slice(i, bodyEnd));
+    const exits = ["return", "break"].filter((k) => new RegExp("\\b" + k + "\\b").test(body));
     const rel = body.search(/\bawait\b/);
     if (rel === -1) continue;
     const key = i + rel;
@@ -197,6 +199,7 @@ function loopAwaits(masked: string): PerfFinding[] {
       severity: "info",
       line: lineOf(masked, m.index),
       message: "await inside a loop runs iterations one after another. If iterations are independent, consider Future.wait().",
+      earlyExit: exits.length ? exits : undefined,
     });
   }
   return out;
