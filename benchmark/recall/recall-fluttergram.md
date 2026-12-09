@@ -1,0 +1,25 @@
+# Recall: mdanics/fluttergram (read before running the tool)
+Rule: write each file's entries here BEFORE running `report`. "unsure" entries are not counted.
+Scope: perf/Firestore only (docs.first write, client-side filter, un-awaited write, independent sequential loop, unbounded listener).
+
+lib/models/user.dart: no bug found (pure model, no Firestore reads or writes)
+lib/search_page.dart:41: query with where() (prefix search, no upper bound) and no limit(), results built into a non-lazy ListView; sure (weak: perf only, not a crash)
+lib/search_page.dart: no other bug found (no unawaited write, no docs.first, no loop await, no listener)
+lib/edit_profile_page.dart:34: update() Future not awaited or returned in applyChanges (sync function); sure (weak: fire-and-forget write, applyChanges not called in this file)
+lib/edit_profile_page.dart: no other bug found in scope (no docs.first, no loop await, no listener, no client-side filter)
+lib/comment_screen.dart:93: getComments reads whole per-post comments subcollection with no limit(), built into non-lazy ListView; unsure (size depends on post popularity)
+lib/comment_screen.dart:106: addComment fires two add() writes (lines 106 and 119) without await or return, and setState (135) updates UI optimistically regardless of write result; sure (weak-medium; one pattern, counted once)
+lib/comment_screen.dart: no other bug found in scope (no docs.first, no loop await, no listener, no client-side filter)
+lib/activity_feed.dart:48: getFeed reads the whole per-user activity feed (orderBy timestamp, no limit()), built into non-lazy ListView; the feed only grows over time; sure (weak-medium)
+lib/activity_feed.dart: no other bug found in scope (no write, no docs.first, no loop await, no listener, no client-side filter)
+lib/upload_page.dart:279: postToFireStore add() and the follow-up update() (line 289) are not awaited or returned; postImage (185-195) resets uploading/file before the write finishes; two-step add+update is not atomic; sure (medium; one pattern, counted once)
+lib/upload_page.dart: no other bug found in scope (no read query, no docs.first, no loop await, no listener, no client-side filter)
+lib/main.dart:89: _setUpNotifications update() of androidNotificationToken is not awaited or returned (inside getToken().then); sure (weak: fire-and-forget token save)
+lib/main.dart:130: tryCreateUserRecord set() is not awaited and line 141 reads the same document right after, so the read can run before the write; sure (medium-strong, local cache usually hides it)
+lib/main.dart: no other bug found in scope (no docs.first, no loop await, no listener on Firestore, no client-side filter, no unbounded read)
+lib/image_post.dart:264: _likePost update() (264, 280) and addActivityFeedItem set() / removeActivityFeedItem delete() (298-322) are not awaited or returned; setState updates UI before writes finish; like and feed writes are separate and not atomic; sure (medium; one pattern, counted once)
+lib/image_post.dart: no other bug found in scope (no docs.first, no loop await, no listener, no client-side filter, no unbounded read)
+lib/profile_page.dart:77: followUser (77, 82, 88) and unfollowUser (109, 114, 119) fire three writes each without await or return, setState updates UI first, writes on three documents not atomic; sure (medium; one pattern, counted once)
+lib/profile_page.dart:250: getPosts reads all posts of one user (where ownerId, orderBy timestamp, no limit()), built into non-lazy grid/column, grows over time; sure (weak-medium)
+lib/profile_page.dart:54: calls editPage.applyChanges() (un-awaited update, see edit_profile_page.dart:34), so that entry is a live call path; same pattern, not counted twice
+lib/profile_page.dart: no other bug found in scope (no docs.first, no loop await, no client-side filter, no unbounded collection listener)
