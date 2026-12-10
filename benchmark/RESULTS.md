@@ -12,7 +12,7 @@ Projects measured: fyp, flutter-samples, chatdashboard, easyshop, collections, t
 | perf/firestore-unbounded-read | 22 | 18 | 12 | 55% (22 of 40) | 50% (18 of 36) |
 | perf/foreach-async-not-awaited | 4 | 0 | 0 | 100% (4 of 4) (few labels) | 100% (4 of 4) |
 | perf/sequential-await-in-loop | 10 | 18 | 6 | 36% (10 of 28) | 33% (9 of 27) |
-| secrets/hardcoded-secret | 6 | 3 | 1 | 67% (6 of 9) (few labels) | 67% (6 of 9) |
+| secrets/hardcoded-secret | 7 | 5 | 5 | 58% (7 of 12) | 58% (7 of 12) |
 
 - Labelled false alarms that no longer appear: 39
 - Labelled real problems that are no longer found: 0

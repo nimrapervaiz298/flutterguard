@@ -32,9 +32,9 @@
       "unsure": 6
     },
     "secrets/hardcoded-secret": {
-      "tp": 6,
-      "fp": 3,
-      "unsure": 1
+      "tp": 7,
+      "fp": 5,
+      "unsure": 5
     }
   }
 }

@@ -80,6 +80,62 @@
                        "line":  275,
                        "verdict":  "false",
                        "note":  "listing_reviews: public read of reviews is normal, create/update check reviewerUid and fields; read from the rules text, not tested in the emulator; file was opened to label, so it is seen"
+                   },
+                   {
+                       "id":  "6386c1f99310",
+                       "rule":  "secrets/hardcoded-secret",
+                       "file":  "android_old/android/app/src/main/AndroidManifest.xml",
+                       "line":  10,
+                       "verdict":  "unsure",
+                       "note":  "same, in android_old backup folder"
+                   },
+                   {
+                       "id":  "7ce34972b5cd",
+                       "rule":  "secrets/hardcoded-secret",
+                       "file":  "android/app/src/main/AndroidManifest.xml",
+                       "line":  18,
+                       "verdict":  "unsure",
+                       "note":  "Maps key in AndroidManifest is standard; restriction unknown"
+                   },
+                   {
+                       "id":  "ee5d0d0f5171",
+                       "rule":  "secrets/hardcoded-secret",
+                       "file":  "functions/index.js",
+                       "line":  128,
+                       "verdict":  "true",
+                       "note":  "server API key committed in Cloud Functions source; restriction unknown (weak)"
+                   },
+                   {
+                       "id":  "0f05b89067db",
+                       "rule":  "secrets/hardcoded-secret",
+                       "file":  "lib/core/utils/data_seeder.dart",
+                       "line":  42,
+                       "verdict":  "false",
+                       "note":  "field named fetchToken, app-level grid token in seed data, not a third-party credential; value not inspected"
+                   },
+                   {
+                       "id":  "c388f3296086",
+                       "rule":  "secrets/hardcoded-secret",
+                       "file":  "lib/core/utils/dev_utils.dart",
+                       "line":  72,
+                       "verdict":  "false",
+                       "note":  "same fetchToken field in a dev utility; value not inspected"
+                   },
+                   {
+                       "id":  "0648b8c6e9d3",
+                       "rule":  "secrets/hardcoded-secret",
+                       "file":  "lib/map_style_silver.json",
+                       "line":  1,
+                       "verdict":  "unsure",
+                       "note":  "stray key line at top of an unused Dart file saved as .json; app loads assets/map_style_silver.json; restriction unknown"
+                   },
+                   {
+                       "id":  "5efd78e9649d",
+                       "rule":  "secrets/hardcoded-secret",
+                       "file":  "lib/widgets/post_listing_sheet.dart",
+                       "line":  468,
+                       "verdict":  "unsure",
+                       "note":  "client Geocoding key in app code; Maps keys can be restricted; restriction unknown"
                    }
                ]
 }
