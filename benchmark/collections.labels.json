@@ -2,6 +2,166 @@
     "project":  "collections",
     "labels":  [
                    {
+                       "id":  "fc00edf6d961",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/address_form.dart",
+                       "line":  106,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "2f789efc0f26",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/address_screen.dart",
+                       "line":  56,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "0aacb4f8b550",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/app_drawer.dart",
+                       "line":  18,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "a629698c06d2",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/auth_wrapper.dart",
+                       "line":  75,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "210075a5cf71",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/cart_page.dart",
+                       "line":  16,
+                       "verdict":  "true",
+                       "note":  "build() with appbar, empty state and item list inline; splitting into widgets is practical; first 60 of 251 lines read"
+                   },
+                   {
+                       "id":  "4e0dc9062ceb",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/checkout_screen.dart",
+                       "line":  11,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "9695fb6a4b19",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/home_page.dart",
+                       "line":  59,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "86343824efef",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/login_screen.dart",
+                       "line":  99,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "f44dc97548fd",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/order_details_page.dart",
+                       "line":  12,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "04ed0bae3cb4",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/order_details_screen.dart",
+                       "line":  47,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "24e52835229b",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/order_history_page.dart",
+                       "line":  18,
+                       "verdict":  "true",
+                       "note":  "build() with appbar, empty state and order card inline; first 50 of 211 lines read"
+                   },
+                   {
+                       "id":  "3def118ab29f",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/order_history_screen.dart",
+                       "line":  19,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "5a482a1256e7",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/payment_methods_screen.dart",
+                       "line":  23,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "c4849cae4b14",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/payment_methods_screen.dart",
+                       "line":  131,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "48ce0c367666",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/payment_methods_screen.dart",
+                       "line":  253,
+                       "verdict":  "unsure",
+                       "note":  "Add Card bottom sheet builder, form state held in closure variables, split possible but not trivial; first 45 of 221 lines read"
+                   },
+                   {
+                       "id":  "35e2b2dbbfe7",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/payment_methods_screen.dart",
+                       "line":  476,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "c9515a99bdff",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/payment_screen.dart",
+                       "line":  91,
+                       "verdict":  "true",
+                       "note":  "build() with several comment-headed sections inline; first 45 of 292 lines read"
+                   },
+                   {
+                       "id":  "7e953a47b8cd",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/product_details_page.dart",
+                       "line":  20,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "38a7d903ac52",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/signup_screen.dart",
+                       "line":  107,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "ce2d218852ee",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/success_screen.dart",
+                       "line":  7,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
                        "id":  "044d0fc6a98e",
                        "rule":  "perf/firestore-unbounded-read",
                        "file":  "lib/address_provider.dart",
