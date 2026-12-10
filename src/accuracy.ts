@@ -96,9 +96,11 @@ export function evaluate(inputs: ProjectInput[], known: KnownBug[]): Evaluation 
   for (const inp of inputs) {
     const present = new Map(inp.diagnostics.map((x) => [x.id, x] as const));
     const decidedIds = new Set<string>();
+    const projectRules = new Set<string>(); // rules that already have a decided label in this project
     for (const l of inp.labels.labels) {
       if (!DECIDED.has(l.verdict)) continue;
       decidedIds.add(l.id);
+      projectRules.add(l.rule);
       if (!present.has(l.id)) {
         if (l.verdict === "true") lostTrue.push(`${inp.entry.name}: ${l.file}:${l.line} (${l.rule})`);
         else if (l.verdict === "false") resolvedFalse++;
@@ -119,7 +121,7 @@ export function evaluate(inputs: ProjectInput[], known: KnownBug[]): Evaluation 
     for (const x of inp.diagnostics) {
       seenRules.add(x.rule);
       const inScope = !inp.entry.rulesOnly || inp.entry.rulesOnly.some((pre) => x.rule.startsWith(pre));
-      if (inScope && labeledRules.has(x.rule) && !decidedIds.has(x.id)) {
+      if (inScope && projectRules.has(x.rule) && !decidedIds.has(x.id)) {
         unlabeled.push({
           project: inp.entry.name,
           rule: x.rule,
