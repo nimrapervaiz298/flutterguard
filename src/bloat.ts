@@ -51,6 +51,7 @@ export function findBloat(dir: string, min: number): BloatRow[] {
   for (const f of walk(dir)) {
     if (!BRACE_EXT.has(path.extname(f))) continue;
     if (/\.(g|freezed)\.dart$/.test(f)) continue; // generated code
+    if (/(^|[\\/])(test|tests|integration_test|test_driver|generated)[\\/]/i.test(path.relative(dir, f)) || /_test\.dart$/i.test(f)) continue; // tests and generated folders (project-relative)
     for (const r of findBloatInText(readText(f), min)) rows.push({ ...r, file: f });
   }
   return rows.sort((a, b) => b.len - a.len);
