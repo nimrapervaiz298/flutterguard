@@ -2,9 +2,9 @@
   "version": 1,
   "rules": {
     "bloat/long-method": {
-      "tp": 3,
+      "tp": 8,
       "fp": 0,
-      "unsure": 1
+      "unsure": 2
     },
     "firestore-rules/auth-only-write": {
       "tp": 10,

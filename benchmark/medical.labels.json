@@ -2,6 +2,86 @@
     "project":  "medical",
     "labels":  [
                    {
+                       "id":  "50c607ffbc7c",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/routes/createProfile.dart",
+                       "line":  62,
+                       "verdict":  "true",
+                       "note":  "[AI-suggested, not yet verified by author] "
+                   },
+                   {
+                       "id":  "208f152f8e1c",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/routes/home.dart",
+                       "line":  137,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "be4193a10ee1",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/routes/home.dart",
+                       "line":  281,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "97fc81e11d87",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/routes/home.dart",
+                       "line":  394,
+                       "verdict":  "true",
+                       "note":  "[AI-suggested, not yet verified by author] "
+                   },
+                   {
+                       "id":  "94c87a14484c",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/routes/myHealth.dart",
+                       "line":  123,
+                       "verdict":  "true",
+                       "note":  "[AI-suggested, not yet verified by author] "
+                   },
+                   {
+                       "id":  "8e629d76eea2",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/routes/profile.dart",
+                       "line":  108,
+                       "verdict":  "unsure",
+                       "note":  "[AI-suggested, not yet verified by author] "
+                   },
+                   {
+                       "id":  "ac2463fc4fe3",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/routes/search.dart",
+                       "line":  58,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "cf8208b829b3",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/routes/signIn.dart",
+                       "line":  63,
+                       "verdict":  "true",
+                       "note":  "[AI-suggested, not yet verified by author] "
+                   },
+                   {
+                       "id":  "700ff54f4ae9",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/routes/signUp.dart",
+                       "line":  64,
+                       "verdict":  "true",
+                       "note":  "[AI-suggested, not yet verified by author] "
+                   },
+                   {
+                       "id":  "d07c58a5a383",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/widgets.dart",
+                       "line":  176,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
                        "id":  "f8445cd4648b",
                        "rule":  "perf/firestore-query-without-limit",
                        "file":  "lib/database.dart",

@@ -6,7 +6,7 @@ Projects measured: fyp, flutter-samples, chatdashboard, easyshop, collections, t
 
 | Rule | true | false | unsure | precision | precision on untuned projects |
 |---|---|---|---|---|---|
-| bloat/long-method | 3 | 0 | 1 | 100% (3 of 3) (few labels) | 100% (3 of 3) |
+| bloat/long-method | 8 | 0 | 2 | 100% (8 of 8) (few labels) | 100% (8 of 8) |
 | firestore-rules/auth-only-write | 10 | 0 | 3 | 100% (10 of 10) | 100% (10 of 10) |
 | firestore-rules/open-access | 2 | 20 | 2 | 9% (2 of 22) | 10% (2 of 21) |
 | perf/firestore-query-without-limit | 3 | 2 | 1 | 60% (3 of 5) (few labels) | 60% (3 of 5) |
@@ -17,7 +17,7 @@ Projects measured: fyp, flutter-samples, chatdashboard, easyshop, collections, t
 
 - Labelled false alarms that no longer appear: 39
 - Labelled real problems that are no longer found: 0
-- Findings still waiting for a label: 16
+- Findings still waiting for a label: 20
 - Known bugs detected: 5 of 6
   - gap (no rule yet): videocall: lib/presentaion/cubit/home/home_cubit.dart - call history streams the whole calls collection and filters by user on the client (line 86 comment says so; same in home_api.dart line 20 and getCallHistory line 125)
 
