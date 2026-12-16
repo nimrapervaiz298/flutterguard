@@ -210,7 +210,7 @@ export function toMarkdown(ev: Evaluation, measured: string[]): string {
   out.push("");
   out.push(`- Labelled false alarms that no longer appear: ${ev.resolvedFalse}`);
   out.push(`- Labelled real problems that are no longer found: ${ev.lostTrue.length}`);
-  out.push(`- Findings still waiting for a label: ${ev.unlabeled.length}`);
+  out.push(`- Findings still waiting for a label (medium+ only): ${ev.unlabeled.length}`);
   out.push(`- Known bugs detected: ${ev.known.detected} of ${ev.known.total}`);
   for (const m of ev.known.missed) out.push(`  - missed: ${m}`);
   for (const g of ev.known.gaps) out.push(`  - gap (no rule yet): ${g}`);
@@ -310,7 +310,7 @@ export function registerAccuracy(program: Command, deps: ReportDeps): void {
           ev.lineShifted.slice(0, 5).forEach((s) => console.log(`  ${s}`));
           console.log(`Labels that now sit on a different finding (counted as a regression): ${ev.moved.length}`);
           ev.moved.slice(0, 5).forEach((s) => console.log(`  ${s}`));
-          console.log(`Findings still waiting for a label: ${ev.unlabeled.length}`);
+          console.log(`Findings still waiting for a label (medium+ only): ${ev.unlabeled.length}`);
           ev.unlabeled.slice(0, 10).forEach((u) => console.log(`  ${u.project}: ${u.rule} ${u.file}:${u.line}`));
           if (ev.unmeasured.length) console.log(`Rules with no labels (accuracy unknown): ${ev.unmeasured.join(", ")}`);
           console.log("\nPrecision only. Recall is measured only for the known bugs listed above.");
