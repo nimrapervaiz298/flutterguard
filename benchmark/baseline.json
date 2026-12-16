@@ -3,7 +3,7 @@
   "rules": {
     "bloat/long-method": {
       "tp": 9,
-      "fp": 1,
+      "fp": 2,
       "unsure": 2
     },
     "firestore-rules/auth-only-write": {

@@ -32,6 +32,14 @@
                        "line":  1,
                        "verdict":  "false",
                        "note":  "vendored minified Firebase JS SDK 8.10.1, not project code"
+                   },
+                   {
+                       "id":  "5b99c7b6461e",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/game/game_assets.dart",
+                       "line":  9,
+                       "verdict":  "false",
+                       "note":  "one long list literal of asset-loader closures, one shape per entry, no logic; data table [AI-suggested, not yet verified by author]"
                    }
                ]
 }

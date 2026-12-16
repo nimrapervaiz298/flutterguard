@@ -6,7 +6,7 @@ Projects measured: fyp, flutter-samples, chatdashboard, easyshop, collections, t
 
 | Rule | true | false | unsure | precision | precision on untuned projects |
 |---|---|---|---|---|---|
-| bloat/long-method | 9 | 1 | 2 | 90% (9 of 10) | 90% (9 of 10) |
+| bloat/long-method | 9 | 2 | 2 | 82% (9 of 11) | 82% (9 of 11) |
 | firestore-rules/auth-only-write | 10 | 0 | 3 | 100% (10 of 10) | 100% (10 of 10) |
 | firestore-rules/open-access | 2 | 20 | 2 | 9% (2 of 22) | 10% (2 of 21) |
 | perf/firestore-query-without-limit | 3 | 2 | 1 | 60% (3 of 5) (few labels) | 60% (3 of 5) |
