@@ -2,6 +2,142 @@
     "project":  "tstore",
     "labels":  [
                    {
+                       "id":  "c69a85097218",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/core/common/widgets/horizontal_product_card.dart",
+                       "line":  27,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "d8318a10fc9f",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/core/common/widgets/product_shimmer.dart",
+                       "line":  11,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "f7f1ce6b2943",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/core/common/widgets/vertical_product_card.dart",
+                       "line":  28,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "cffebf7a9145",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/core/utils/exceptions/exceptions.dart",
+                       "line":  9,
+                       "verdict":  "false",
+                       "note":  "long switch mapping error codes to const messages, a lookup table; no logic [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "6cc8abfffd91",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/core/utils/helpers/helper_functions.dart",
+                       "line":  45,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "b94a56289509",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/core/utils/helpers/helper_functions.dart",
+                       "line":  190,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "a1d7e648cc36",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/core/utils/helpers/location_helper.dart",
+                       "line":  34,
+                       "verdict":  "true",
+                       "note":  "async helper mixing permission flow, two inline dialogs, location fetch, geocoding and error handling in one method; splitting is practical [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "4c705076bc99",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/features/auth/presentation/widgets/login_form_section.dart",
+                       "line":  48,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "a39d24beb74e",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/features/auth/presentation/widgets/sign_up_form_section.dart",
+                       "line":  60,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "053d885a37fa",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/features/personalization/presentation/views/settings_view.dart",
+                       "line":  17,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "7cf15d59c7ee",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/features/personalization/presentation/widgets/new_address_form.dart",
+                       "line":  10,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "f510250441fa",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/features/shop/presentation/views/checkout_view.dart",
+                       "line":  23,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "1d40a61dadc9",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/features/shop/presentation/views/home_view.dart",
+                       "line":  22,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "5dddcb9e7740",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/features/shop/presentation/views/home_view.dart",
+                       "line":  177,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "2315797f64b0",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/features/shop/presentation/widgets/order_list_item.dart",
+                       "line":  13,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "83417f02a4cc",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/features/shop/presentation/widgets/product_attributes.dart",
+                       "line":  23,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "4895381ea22e",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/features/shop/presentation/widgets/user_review_card.dart",
+                       "line":  15,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
                        "id":  "100fd454b8a4",
                        "rule":  "perf/sequential-await-in-loop",
                        "file":  "lib/features/chat/data/repositories/chat_repository_impl.dart",
