@@ -48,6 +48,46 @@
                        "line":  122,
                        "verdict":  "true",
                        "note":  "chat messages stream, orderBy but no limit"
+                   },
+                   {
+                       "id":  "4764a3651db8",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/UI/pages/Dashboard/Announcement/CreateAnnouncement.dart",
+                       "line":  64,
+                       "verdict":  "true",
+                       "note":  "long build(): inline widget tree plus inline file-pick handlers; first 45 lines and a logic filter read [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "a567b0610a3f",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/UI/pages/Dashboard/Holidays/holiday_details_page.dart",
+                       "line":  72,
+                       "verdict":  "true",
+                       "note":  "long build(): inline widget tree with a small mutation in itemBuilder; first 45 lines read [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "5defa108b4c6",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/UI/pages/Dashboard/StudentDashboard.dart",
+                       "line":  17,
+                       "verdict":  "true",
+                       "note":  "long build(): pure inline widget tree of repeated card buttons; first 45 lines read [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "3ba609d4c1f3",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/UI/pages/Profiles/GuardianProfile.dart",
+                       "line":  123,
+                       "verdict":  "unsure",
+                       "note":  "state init inside build() via a counter plus widget tree; near copy of ProfilePage; first 45 lines read [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "8edca605a61c",
+                       "rule":  "bloat/long-method",
+                       "file":  "lib/UI/pages/Profiles/ProfilePage.dart",
+                       "line":  125,
+                       "verdict":  "unsure",
+                       "note":  "state init inside build() via a counter plus widget tree; first 45 lines and a logic filter read [AI-suggested, not yet verified by author]"
                    }
                ]
 }
