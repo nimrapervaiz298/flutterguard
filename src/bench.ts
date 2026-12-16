@@ -22,6 +22,7 @@ export interface DiagLike {
   id: string;
   rule: string;
   location?: { file: string; line: number };
+  severity?: string;
 }
 export interface RuleScore {
   rule: string;

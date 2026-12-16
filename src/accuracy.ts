@@ -121,7 +121,8 @@ export function evaluate(inputs: ProjectInput[], known: KnownBug[]): Evaluation 
     for (const x of inp.diagnostics) {
       seenRules.add(x.rule);
       const inScope = !inp.entry.rulesOnly || inp.entry.rulesOnly.some((pre) => x.rule.startsWith(pre));
-      if (inScope && projectRules.has(x.rule) && !decidedIds.has(x.id)) {
+      const waitingSeverity = x.severity === undefined || x.severity === "medium" || x.severity === "high" || x.severity === "critical";
+      if (inScope && waitingSeverity && projectRules.has(x.rule) && !decidedIds.has(x.id)) {
         unlabeled.push({
           project: inp.entry.name,
           rule: x.rule,

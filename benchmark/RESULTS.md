@@ -17,7 +17,7 @@ Projects measured: fyp, flutter-samples, chatdashboard, easyshop, collections, t
 
 - Labelled false alarms that no longer appear: 39
 - Labelled real problems that are no longer found: 0
-- Findings still waiting for a label: 35
+- Findings still waiting for a label: 0
 - Known bugs detected: 5 of 6
   - gap (no rule yet): videocall: lib/presentaion/cubit/home/home_cubit.dart - call history streams the whole calls collection and filters by user on the client (line 86 comment says so; same in home_api.dart line 20 and getCallHistory line 125)
 
