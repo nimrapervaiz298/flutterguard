@@ -22,9 +22,9 @@
       "unsure": 1
     },
     "perf/firestore-unbounded-read": {
-      "tp": 22,
+      "tp": 23,
       "fp": 18,
-      "unsure": 12
+      "unsure": 14
     },
     "perf/foreach-async-not-awaited": {
       "tp": 4,

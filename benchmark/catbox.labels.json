@@ -24,6 +24,14 @@
                        "line":  68,
                        "verdict":  "false",
                        "note":  "single document read via the old .document() API; the rule only recognises .doc()"
+                   },
+                   {
+                       "id":  "5a970e6a4009",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/services/api.dart",
+                       "line":  76,
+                       "verdict":  "true",
+                       "note":  "getAllCats reads the whole cats collection with no limit and returns every cat; catalog size unknown [AI-suggested, not yet verified by author]"
                    }
                ]
 }

@@ -120,7 +120,7 @@ function firestoreReads(masked: string, original: string): PerfFinding[] {
     let seg = masked.slice(m.index, end === -1 ? undefined : end);
     // a realtime listener: only the part up to .snapshots( belongs to this query
     const snapAt = seg.search(/\.snapshots\s*\(/);
-    const getAt = seg.search(/\.get\s*\(\s*\)/);
+    const getAt = seg.search(/\.(?:get|getDocuments)\s*\(\s*\)/);
     if (snapAt !== -1 && (getAt === -1 || snapAt < getAt)) seg = seg.slice(0, snapAt);
     // a later .collection( in the same statement is handled by its own match
     if (seg.slice(1).search(/\.collection\s*\(/) !== -1) continue;

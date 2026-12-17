@@ -56,6 +56,22 @@
                        "line":  39,
                        "verdict":  "true",
                        "note":  "messages of a channel in a realtime listener, orderBy but no limit"
+                   },
+                   {
+                       "id":  "c10f65983d8b",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/data/channel_repository.dart",
+                       "line":  156,
+                       "verdict":  "unsure",
+                       "note":  "createChannel reads all channels of one group only to check a duplicate name client-side; per-group so small [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "ade619e1568c",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/data/channel_repository.dart",
+                       "line":  184,
+                       "verdict":  "unsure",
+                       "note":  "documentToChannel reads a channel\u0027s whole users subcollection and uses firstWhere for one user; per-channel so small [AI-suggested, not yet verified by author]"
                    }
                ]
 }
