@@ -308,6 +308,20 @@ export function fromPerf(
       fix: "Use a for-in loop with await, or Future.wait(list.map((x) async { ... })).",
     });
   }
+  if (f.rule === "unawaited-write") {
+    return makeDiagnostic({
+      rule: "perf/unawaited-write",
+      category: "reliability",
+      severity: "low",
+      confidence: "low", // written from seen projects, precision unmeasured; fire-and-forget is sometimes intended
+      source: "static",
+      message: "A Firestore write is not awaited or handled",
+      location,
+      anchor: f.anchorText ?? "unawaited-write",
+      why: "The Future of this write is dropped, so a failed write is not noticed and the code after it runs before the write is done.",
+      fix: "await the write, or handle errors with .catchError / try-catch. Use unawaited() if dropping it is intended.",
+    });
+  }
   if (f.rule === "first-doc-write-unfiltered") {
     return makeDiagnostic({
       rule: "perf/first-doc-write-unfiltered",

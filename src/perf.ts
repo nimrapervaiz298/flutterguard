@@ -2,7 +2,7 @@ import type { Command } from "commander";
 import path from "node:path";
 
 export type PerfFinding = {
-  rule: "firestore-unbounded-read" | "firestore-query-without-limit" | "sequential-await-in-loop" | "foreach-async-not-awaited" | "first-doc-write-unfiltered";
+  rule: "firestore-unbounded-read" | "firestore-query-without-limit" | "sequential-await-in-loop" | "foreach-async-not-awaited" | "first-doc-write-unfiltered" | "unawaited-write";
   severity: "warning" | "info";
   line: number;
   message: string;
@@ -243,10 +243,37 @@ function firstDocWrite(masked: string): PerfFinding[] {
   }
   return out;
 }
+// A write on a collection/doc chain whose Future is dropped: no await, return, assignment, "=>", unawaited() or .then/.catchError.
+// Written from FlutterSocial, fluttergram and 6 samples, precision unmeasured.
+function unawaitedWrites(masked: string): PerfFinding[] {
+  const out: PerfFinding[] = [];
+  const re = /\.(?:setData|updateData|set|update|delete|add)\s*\(/g;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(masked)) !== null) {
+    let s = m.index;
+    while (s > 0 && !";{}".includes(masked[s - 1])) s--;
+    const head = masked.slice(s, m.index);
+    if (!/\.(?:collection|doc|document)\s*\(/.test(head)) continue;
+    const trimmed = head.trim();
+    if (/^(?:await|return|unawaited|final|var|const)\b/.test(trimmed) || /^[\w.\[\]]+\s*=[^=]/.test(trimmed) || trimmed.includes("=>")) continue;
+    const open = m.index + m[0].length - 1;
+    const close = matchClose(masked, open, "(", ")");
+    if (close === -1) continue;
+    if (/^\s*\.\s*(?:then|catchError|whenComplete|timeout)\b/.test(masked.slice(close + 1))) continue;
+    if (!/^\s*;/.test(masked.slice(close + 1))) continue;
+    out.push({
+      rule: "unawaited-write",
+      severity: "info",
+      line: lineOf(masked, s + (head.length - head.trimStart().length)),
+      message: "A Firestore write whose Future is not awaited or handled. A failed write is not noticed.",
+    });
+  }
+  return out;
+}
 export function findPerfInText(text: string): PerfFinding[] {
   const masked = mask(text);
   const lines = text.split(/\r?\n/);
-  const found = [...firestoreReads(masked, text), ...loopAwaits(masked), ...forEachAsync(masked), ...firstDocWrite(masked)].sort((a, b) => a.line - b.line);
+  const found = [...firestoreReads(masked, text), ...loopAwaits(masked), ...forEachAsync(masked), ...firstDocWrite(masked), ...unawaitedWrites(masked)].sort((a, b) => a.line - b.line);
   for (const f of found) f.anchorText = (lines[f.line - 1] ?? "").replace(/\s+/g, " ").trim();
   return found;
 }
