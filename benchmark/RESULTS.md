@@ -10,7 +10,7 @@ Projects measured: fyp, flutter-samples, chatdashboard, easyshop, collections, t
 | firestore-rules/auth-only-write | 10 | 0 | 3 | 100% (10 of 10) | 100% (10 of 10) |
 | firestore-rules/open-access | 2 | 20 | 2 | 9% (2 of 22) | 10% (2 of 21) |
 | perf/firestore-query-without-limit | 3 | 2 | 1 | 60% (3 of 5) (few labels) | 60% (3 of 5) |
-| perf/firestore-unbounded-read | 23 | 18 | 14 | 56% (23 of 41) | 50% (18 of 36) |
+| perf/firestore-unbounded-read | 23 | 18 | 17 | 56% (23 of 41) | 50% (18 of 36) |
 | perf/foreach-async-not-awaited | 4 | 0 | 0 | 100% (4 of 4) (few labels) | 100% (4 of 4) |
 | perf/sequential-await-in-loop | 10 | 18 | 6 | 36% (10 of 28) | 33% (9 of 27) |
 | perf/unawaited-write | 6 | 0 | 4 | 100% (6 of 6) (few labels) | 100% (6 of 6) |

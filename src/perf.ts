@@ -270,10 +270,38 @@ function unawaitedWrites(masked: string): PerfFinding[] {
   }
   return out;
 }
+// A collection kept in a variable in the same file (final ref = db.collection('x');) and then read whole through that variable.
+// Cross-file variables are not followed. Written from FlutterSocial, fluttergram and productapp gaps, precision unmeasured.
+function variableReads(masked: string, original: string): PerfFinding[] {
+  const out: PerfFinding[] = [];
+  const defs = new Map<string, { name?: string; count: number }>();
+  const defRe = /\b(?:final|var|const)\s+(?:[\w<>?]+\s+)?(\w+)\s*=\s*(?!await\b)[^;=]*?\.collection\s*\((?:[^()]|\([^()]*\))*\)\s*;/g;
+  let d: RegExpExecArray | null;
+  while ((d = defRe.exec(masked)) !== null) {
+    const nameAt = original.slice(d.index, d.index + d[0].length).match(/\.collection\s*\(\s*['"]([^'"]+)['"]/)?.[1];
+    const cur = defs.get(d[1]);
+    defs.set(d[1], { name: nameAt, count: (cur?.count ?? 0) + 1 });
+  }
+  for (const [v, info] of defs) {
+    if (info.count !== 1) continue;
+    const useRe = new RegExp("\\b" + v + "\\s*\\.\\s*(get|getDocuments|snapshots)\\s*\\(", "g");
+    let u: RegExpExecArray | null;
+    while ((u = useRe.exec(masked)) !== null) {
+      out.push({
+        rule: "firestore-unbounded-read",
+        severity: "warning",
+        line: lineOf(masked, u.index),
+        message: "Reads a whole Firestore collection with no limit() or where(). Cost and load time grow with the collection size.",
+        collection: info.name,
+      });
+    }
+  }
+  return out;
+}
 export function findPerfInText(text: string): PerfFinding[] {
   const masked = mask(text);
   const lines = text.split(/\r?\n/);
-  const found = [...firestoreReads(masked, text), ...loopAwaits(masked), ...forEachAsync(masked), ...firstDocWrite(masked), ...unawaitedWrites(masked)].sort((a, b) => a.line - b.line);
+  const found = [...firestoreReads(masked, text), ...loopAwaits(masked), ...forEachAsync(masked), ...firstDocWrite(masked), ...unawaitedWrites(masked), ...variableReads(masked, text)].sort((a, b) => a.line - b.line);
   for (const f of found) f.anchorText = (lines[f.line - 1] ?? "").replace(/\s+/g, " ").trim();
   return found;
 }

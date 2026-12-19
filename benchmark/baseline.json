@@ -24,7 +24,7 @@
     "perf/firestore-unbounded-read": {
       "tp": 23,
       "fp": 18,
-      "unsure": 14
+      "unsure": 17
     },
     "perf/foreach-async-not-awaited": {
       "tp": 4,
