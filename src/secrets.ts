@@ -39,7 +39,8 @@ export function isPlaceholder(key: string, value: string): boolean {
     v === norm(key) ||
     PLACEHOLDERS.has(v) ||
     /^(.)\1+$/.test(value) ||
-    /^[x*#.]+$/i.test(value)
+    /^[x*#.]+$/i.test(value) ||
+    /^<[^<>]*>$/.test(value)
   );
 }
 
