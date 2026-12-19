@@ -24,6 +24,30 @@
                        "line":  154,
                        "verdict":  "true",
                        "note":  "messages of one chat room in a realtime listener, orderBy but no limit"
+                   },
+                   {
+                       "id":  "ef04f9ea8823",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/screens/home_screen.dart",
+                       "line":  37,
+                       "verdict":  "unsure",
+                       "note":  "isOnline=false update inside a then callback on logout; bookkeeping, failure is harmless [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "ff68ce411688",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/screens/home_screen.dart",
+                       "line":  128,
+                       "verdict":  "true",
+                       "note":  "onLongPress deletes a chat room without await or error handling [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "fc927cbaec89",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/screens/login_screen.dart",
+                       "line":  117,
+                       "verdict":  "unsure",
+                       "note":  "isOnline=true update after login, then a snackbar; bookkeeping [AI-suggested, not yet verified by author]"
                    }
                ]
 }

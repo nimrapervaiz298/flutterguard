@@ -48,6 +48,14 @@
                        "line":  20,
                        "verdict":  "true",
                        "note":  "used from HomeCubit at start-up; all calls of all users in a realtime listener"
+                   },
+                   {
+                       "id":  "8bc6719f7926",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/data/api/call_api.dart",
+                       "line":  45,
+                       "verdict":  "true",
+                       "note":  "update inside a then callback, its Future is dropped; weak, outer chain is handled [AI-suggested, not yet verified by author]"
                    }
                ]
 }

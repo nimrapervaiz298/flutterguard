@@ -16,6 +16,14 @@
                        "line":  10,
                        "verdict":  "true",
                        "note":  "[AI-suggested, author delegated] links delete (and get) need only login; create checks senderId but delete has no ownership check. Read from rules text, not tested in the emulator"
+                   },
+                   {
+                       "id":  "abe96c04124b",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/pages/home.dart",
+                       "line":  197,
+                       "verdict":  "true",
+                       "note":  "delete then Navigator.pop without waiting for the delete [AI-suggested, not yet verified by author]"
                    }
                ]
 }

@@ -48,6 +48,30 @@
                        "line":  542,
                        "verdict":  "true",
                        "note":  "[AI-suggested, author delegated] one listener per idea card downloading all criticisms just to show a count"
+                   },
+                   {
+                       "id":  "80fe7d630082",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/chat_detail_page.dart",
+                       "line":  71,
+                       "verdict":  "unsure",
+                       "note":  "last_reads timestamp write; bookkeeping [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "ceff6af2b237",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/ideas_page.dart",
+                       "line":  529,
+                       "verdict":  "true",
+                       "note":  "admin status update in onSelected, not awaited or handled [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "62b00aa7f2f2",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/ideas_page.dart",
+                       "line":  666,
+                       "verdict":  "true",
+                       "note":  "delete then Navigator.pop without waiting for the delete [AI-suggested, not yet verified by author]"
                    }
                ]
 }

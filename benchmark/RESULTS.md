@@ -13,6 +13,7 @@ Projects measured: fyp, flutter-samples, chatdashboard, easyshop, collections, t
 | perf/firestore-unbounded-read | 23 | 18 | 14 | 56% (23 of 41) | 50% (18 of 36) |
 | perf/foreach-async-not-awaited | 4 | 0 | 0 | 100% (4 of 4) (few labels) | 100% (4 of 4) |
 | perf/sequential-await-in-loop | 10 | 18 | 6 | 36% (10 of 28) | 33% (9 of 27) |
+| perf/unawaited-write | 6 | 0 | 4 | 100% (6 of 6) (few labels) | 100% (6 of 6) |
 | secrets/hardcoded-secret | 7 | 5 | 5 | 58% (7 of 12) | 58% (7 of 12) |
 
 - Labelled false alarms that no longer appear: 39
@@ -21,4 +22,4 @@ Projects measured: fyp, flutter-samples, chatdashboard, easyshop, collections, t
 - Known bugs detected: 5 of 6
   - gap (no rule yet): videocall: lib/presentaion/cubit/home/home_cubit.dart - call history streams the whole calls collection and filters by user on the client (line 86 comment says so; same in home_api.dart line 20 and getCallHistory line 125)
 
-Rules with no labels at all (accuracy unknown): perf/first-doc-write-unfiltered, perf/unawaited-write, secrets/firebase-config-key
+Rules with no labels at all (accuracy unknown): perf/first-doc-write-unfiltered, secrets/firebase-config-key

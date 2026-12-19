@@ -136,6 +136,14 @@
                        "line":  468,
                        "verdict":  "unsure",
                        "note":  "client Geocoding key in app code; Maps keys can be restricted; restriction unknown"
+                   },
+                   {
+                       "id":  "581c42c01459",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/screens/map_view_component.dart",
+                       "line":  170,
+                       "verdict":  "unsure",
+                       "note":  "location name cache write inside try, not awaited; a failed cache write changes nothing [AI-suggested, not yet verified by author]"
                    }
                ]
 }
