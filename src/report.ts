@@ -2,7 +2,7 @@ import type { Command } from "commander";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
-import { findPerfInText, shouldCheckPerf } from "./perf";
+import { findPerfInText, projectCollectionVariables, shouldCheckPerf } from "./perf";
 import { findRulesIssues } from "./firestore-rules";
 import { configureScanner, getScanner, readText, walk } from "./scanner";
 
@@ -411,9 +411,10 @@ export function buildReport(
     deps.findBloat(dir, 80).forEach((b) => diagnostics.push(fromBloat(b, dir)));
   });
   timed("perf", () => {
+    const known = projectCollectionVariables(walk(dir), readText, dir);
     for (const file of walk(dir)) {
       if (!shouldCheckPerf(file, dir)) continue;
-      for (const f of findPerfInText(readText(file))) {
+      for (const f of findPerfInText(readText(file), known)) {
         diagnostics.push(fromPerf(f, file, dir));
       }
     }

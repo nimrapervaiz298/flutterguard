@@ -298,9 +298,53 @@ function variableReads(masked: string, original: string): PerfFinding[] {
   }
   return out;
 }
-export function findPerfInText(text: string): PerfFinding[] {
+// Collections kept in a variable at the top of a file or in a static field (final usersRef = ...collection('users');).
+// A name that is defined for two different collections is dropped. Cross-file lookup, written from FlutterSocial,
+// fluttergram and productapp gaps, precision unmeasured.
+const COLLECTION_DEF = /\b(?:final|var|const)\s+(?:[\w<>?]+\s+)?(\w+)\s*=\s*(?!await\b)[^;=]*?\.collection\s*\((?:[^()]|\([^()]*\))*\)\s*;/g;
+export function collectionVariables(texts: string[]): Map<string, string> {
+  const seen = new Map<string, string | null>();
+  for (const t of texts) {
+    const masked = mask(t);
+    const re = new RegExp(COLLECTION_DEF.source, "g");
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(masked)) !== null) {
+      const lineStart = masked.lastIndexOf("\n", m.index) + 1;
+      const prefix = masked.slice(lineStart, m.index);
+      if (prefix !== "" && !/^\s*static\s+(?:late\s+)?$/.test(prefix)) continue;
+      const name = t.slice(m.index, m.index + m[0].length).match(/\.collection\s*\(\s*['"]([^'"]+)['"]/)?.[1] ?? null;
+      const prev = seen.get(m[1]);
+      if (prev === undefined) seen.set(m[1], name);
+      else if (prev !== name) seen.set(m[1], null);
+    }
+  }
+  const out = new Map<string, string>();
+  for (const [k, v] of seen) if (v) out.set(k, v);
+  return out;
+}
+export function projectCollectionVariables(files: string[], readText: (f: string) => string, dir: string): Map<string, string> {
+  return collectionVariables(files.filter((f) => shouldCheckPerf(f, dir)).map((f) => readText(f)));
+}
+// Replaces a known variable with its collection, so the normal read checks apply. Same length of lines, no newline added.
+function applyKnown(text: string, known?: Map<string, string>): string {
+  if (!known || known.size === 0) return text;
   const masked = mask(text);
-  const lines = text.split(/\r?\n/);
+  const edits: { at: number; len: number; repl: string }[] = [];
+  for (const [name, coll] of known) {
+    if (new RegExp("\\b" + name + "\\s*=[^=]").test(masked)) continue; // assigned in this file: not guessed
+    const re = new RegExp("(?<![\\w.$])" + name + "(?=\\s*\\.)", "g");
+    let m: RegExpExecArray | null;
+    while ((m = re.exec(masked)) !== null) edits.push({ at: m.index, len: name.length, repl: "X.collection('" + coll + "')" });
+  }
+  edits.sort((a, b) => b.at - a.at);
+  let out = text;
+  for (const e of edits) out = out.slice(0, e.at) + e.repl + out.slice(e.at + e.len);
+  return out;
+}
+export function findPerfInText(origText: string, known?: Map<string, string>): PerfFinding[] {
+  const text = applyKnown(origText, known);
+  const masked = mask(text);
+  const lines = origText.split(/\r?\n/);
   const found = [...firestoreReads(masked, text), ...loopAwaits(masked), ...forEachAsync(masked), ...firstDocWrite(masked), ...unawaitedWrites(masked), ...variableReads(masked, text)].sort((a, b) => a.line - b.line);
   for (const f of found) f.anchorText = (lines[f.line - 1] ?? "").replace(/\s+/g, " ").trim();
   return found;
@@ -316,9 +360,10 @@ export function registerPerf(
     .option("--json", "print findings as JSON")
     .action((dir: string, opts: { json?: boolean }) => {
       const all: { file: string; f: PerfFinding }[] = [];
+      const known = projectCollectionVariables(walk(dir), readText, dir);
       for (const file of walk(dir)) {
         if (!shouldCheckPerf(file, dir)) continue;
-        for (const f of findPerfInText(readText(file))) all.push({ file, f });
+        for (const f of findPerfInText(readText(file), known)) all.push({ file, f });
       }
 
       if (opts.json) {
