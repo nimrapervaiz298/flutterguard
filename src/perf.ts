@@ -255,7 +255,7 @@ function unawaitedWrites(masked: string): PerfFinding[] {
     const head = masked.slice(s, m.index);
     if (!/\.(?:collection|doc|document)\s*\(/.test(head)) continue;
     const trimmed = head.trim();
-    if (/^(?:await|return|unawaited|final|var|const)\b/.test(trimmed) || /^[\w.\[\]]+\s*=[^=]/.test(trimmed) || trimmed.includes("=>")) continue;
+    if (/^(?:await|return|unawaited|final|var|const)\b/.test(trimmed) || /^[\w.\[\]]+\s*=[^=]/.test(trimmed) || /^[\w<>,?\s.\[\]]+\s\w+\s*=[^=]/.test(trimmed) || /\bawait\b/.test(trimmed) || trimmed.includes("=>")) continue;
     const open = m.index + m[0].length - 1;
     const close = matchClose(masked, open, "(", ")");
     if (close === -1) continue;
