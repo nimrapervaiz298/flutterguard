@@ -1,0 +1,197 @@
+{
+    "project":  "quadconnect",
+    "labels":  [
+                   {
+                       "id":  "326a0792edf3",
+                       "rule":  "firestore-rules/auth-only-write",
+                       "file":  "firestore.rules",
+                       "line":  96,
+                       "verdict":  "true",
+                       "note":  "events allow create, update, delete only checks isAuthenticated(); the app checks creatorId on the client only; read from the rules text, not tested in the emulator [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "f70ccd4c6f75",
+                       "rule":  "firestore-rules/auth-only-write",
+                       "file":  "firestore.rules",
+                       "line":  108,
+                       "verdict":  "unsure",
+                       "note":  "notifications allow create only checks isAuthenticated(); the app creates notifications for other users, so it may be intended but anyone can notify anyone [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "4521092990c2",
+                       "rule":  "firestore-rules/auth-only-write",
+                       "file":  "storage.rules",
+                       "line":  61,
+                       "verdict":  "true",
+                       "note":  "event_images write only checks isAuthenticated() although the path has {userId} and the other upload paths check it [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "e4f805409f37",
+                       "rule":  "firestore-rules/open-access",
+                       "file":  "firestore.rules",
+                       "line":  20,
+                       "verdict":  "false",
+                       "note":  "users read if true, comment says public profiles for search on purpose [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "cbe571a76bb9",
+                       "rule":  "firestore-rules/open-access",
+                       "file":  "firestore.rules",
+                       "line":  33,
+                       "verdict":  "false",
+                       "note":  "posts read if true, comment says public feed on purpose [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "8ff83d3d5fd6",
+                       "rule":  "firestore-rules/open-access",
+                       "file":  "firestore.rules",
+                       "line":  52,
+                       "verdict":  "false",
+                       "note":  "comments read if true, comment says anyone can read on purpose [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "212e5fb5cdc1",
+                       "rule":  "firestore-rules/open-access",
+                       "file":  "firestore.rules",
+                       "line":  93,
+                       "verdict":  "false",
+                       "note":  "events read if true, comment says anyone can read on purpose [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "27089f202fea",
+                       "rule":  "firestore-rules/open-access",
+                       "file":  "storage.rules",
+                       "line":  19,
+                       "verdict":  "false",
+                       "note":  "profile images are public on purpose [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "84333b1f5d1f",
+                       "rule":  "firestore-rules/open-access",
+                       "file":  "storage.rules",
+                       "line":  32,
+                       "verdict":  "false",
+                       "note":  "post images are public on purpose [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "ce9ab0b98f8c",
+                       "rule":  "firestore-rules/open-access",
+                       "file":  "storage.rules",
+                       "line":  45,
+                       "verdict":  "false",
+                       "note":  "post videos are public on purpose [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "72f4a70c4c82",
+                       "rule":  "firestore-rules/open-access",
+                       "file":  "storage.rules",
+                       "line":  58,
+                       "verdict":  "false",
+                       "note":  "event images are public on purpose [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "322d6a97eb5b",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/services/event_service.dart",
+                       "line":  161,
+                       "verdict":  "unsure",
+                       "note":  "getEvents listens to the whole events collection, orderBy, no limit; events are probably few [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "085275c106ea",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/services/notification_helper.dart",
+                       "line":  156,
+                       "verdict":  "true",
+                       "note":  "notifyNewEvent reads the whole users collection to notify everyone, no limit [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "453497b38a7f",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/services/post_service.dart",
+                       "line":  191,
+                       "verdict":  "true",
+                       "note":  "getPosts listens to the whole posts collection, orderBy, no limit; notifications_page also uses it to find one post [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "d54a5bc97ab4",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/services/search_service.dart",
+                       "line":  13,
+                       "verdict":  "true",
+                       "note":  "searchUsers reads the whole users collection and filters client-side [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "2c560cb59f8a",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/services/search_service.dart",
+                       "line":  37,
+                       "verdict":  "true",
+                       "note":  "searchPosts reads the whole posts collection and filters client-side [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "57203f98301c",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/services/search_service.dart",
+                       "line":  63,
+                       "verdict":  "unsure",
+                       "note":  "searchEvents reads the whole events collection and filters client-side; events are probably few [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "6dd46ee86d60",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/services/user_service.dart",
+                       "line":  67,
+                       "verdict":  "true",
+                       "note":  "getAllUsers listens to the whole users collection and drops the current user client-side [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "5307be035a31",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/services/message_service.dart",
+                       "line":  280,
+                       "verdict":  "true",
+                       "note":  "getConversations awaits getUnreadCount (a query) per conversation in a for loop; independent [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "87ea4be0a326",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/services/message_service.dart",
+                       "line":  318,
+                       "verdict":  "true",
+                       "note":  "same shape in the second loop over received messages [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "d537e973b4a1",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/services/notification_helper.dart",
+                       "line":  127,
+                       "verdict":  "true",
+                       "note":  "notifyNewPost awaits createNotification (a Firestore set) per follower in a for loop; independent [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "c2021d549148",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/services/notification_helper.dart",
+                       "line":  159,
+                       "verdict":  "true",
+                       "note":  "notifyNewEvent awaits createNotification per user in a for loop; independent [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "cf108692f9c5",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/screens/notifications_page.dart",
+                       "line":  279,
+                       "verdict":  "true",
+                       "note":  "onDismissed deletes a notification without await or handling [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "f40cea96df83",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/screens/notifications_page.dart",
+                       "line":  288,
+                       "verdict":  "unsure",
+                       "note":  "onTap marks a notification read without await; bookkeeping [AI-suggested, not yet verified by author]"
+                   }
+               ]
+}

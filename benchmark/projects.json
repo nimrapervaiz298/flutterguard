@@ -34,5 +34,6 @@
   { "name": "sealed7-parchipocket", "dir": "real-world/sealed7-parchipocket", "labels": "sealed7-parchipocket.labels.json", "tuned": false, "sealed": true },
   { "name": "sealed7-teenancial", "dir": "real-world/sealed7-teenancial", "labels": "sealed7-teenancial.labels.json", "tuned": false, "sealed": true },
   { "name": "sealed7-knote", "dir": "real-world/sealed7-knote", "labels": "sealed7-knote.labels.json", "tuned": false, "sealed": true },
-  { "name": "sealed7-lalo", "dir": "real-world/sealed7-lalo", "labels": "sealed7-lalo.labels.json", "tuned": false, "sealed": true }
+  { "name": "sealed7-lalo", "dir": "real-world/sealed7-lalo", "labels": "sealed7-lalo.labels.json", "tuned": false, "sealed": true },
+  { "name": "quadconnect", "dir": "real-world/pjasmat-QuadConnect", "labels": "quadconnect.labels.json", "tuned": false }
 ]
