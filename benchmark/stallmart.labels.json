@@ -1,0 +1,333 @@
+{
+    "project":  "stallmart",
+    "labels":  [
+                   {
+                       "id":  "ba3b6bdc667c",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/cart.dart",
+                       "line":  131,
+                       "verdict":  "false",
+                       "note":  "reads the products subcollection of one cart at checkout; all items of the cart are needed, so the read is not too big [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "20f2bbbbb90b",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/cart.dart",
+                       "line":  389,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "79c708a60403",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/customer_homescreen.dart",
+                       "line":  163,
+                       "verdict":  "true",
+                       "note":  "stalls collection listener with no limit on the home screen [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "268179e80066",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/customer_homescreen.dart",
+                       "line":  328,
+                       "verdict":  "true",
+                       "note":  "second stalls collection listener with no limit on the same screen [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "ff6a8d43f92d",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/customer_homescreen.dart",
+                       "line":  581,
+                       "verdict":  "true",
+                       "note":  "merchandise collection listener with no limit on the home screen [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "1500cf4be178",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/customer_pending_orders.dart",
+                       "line":  51,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "ff5baa29bf5f",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/customer_pending_orders.dart",
+                       "line":  262,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "5ec47d670aae",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/merch_details_screen.dart",
+                       "line":  67,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "39562dfe5f05",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/merch_products_screen.dart",
+                       "line":  41,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "a01598c18d54",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/merch_products_screen.dart",
+                       "line":  83,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "6534553aaf6d",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/merchs_screen.dart",
+                       "line":  39,
+                       "verdict":  "true",
+                       "note":  "whole merchandise collection get() with no limit [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "4b2a9cd8fcd7",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/my_orders.dart",
+                       "line":  31,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "4c20ddeb6860",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/my_orders.dart",
+                       "line":  113,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "4216e3c53a04",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/phonepe.dart",
+                       "line":  120,
+                       "verdict":  "false",
+                       "note":  "same checkout read of one cart\u0027s products subcollection, duplicated in phonepe.dart; all items are needed [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "a92625db674b",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/product_details.dart",
+                       "line":  247,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "4e367da67701",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/products_screen.dart",
+                       "line":  37,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "58c1e8ad6de8",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/products_screen.dart",
+                       "line":  80,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "c0ec458fcea7",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/customerscreens/stalls_screen.dart",
+                       "line":  36,
+                       "verdict":  "true",
+                       "note":  "whole stalls collection get() with no limit [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "92f11f06bde0",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/sellerscreens/products_screen.dart",
+                       "line":  19,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "a6ca65cf7e02",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/sellerscreens/seller_pending_bookings.dart",
+                       "line":  30,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "5a15ffe1e584",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/sellerscreens/seller_pending_bookings.dart",
+                       "line":  96,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "f98f05e853fd",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/sellerscreens/seller_pending_bookings.dart",
+                       "line":  122,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "0ecba1ff777a",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/sellerscreens/seller_pending_bookings.dart",
+                       "line":  380,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "22de21678148",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/sellerscreens/seller_product_screen.dart",
+                       "line":  93,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "e6967a3ece86",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/sellerscreens/seller_product_screen.dart",
+                       "line":  125,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "892eb367d357",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/sellerscreens/seller_productdetails.dart",
+                       "line":  81,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "2ad303698bd3",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/sellerscreens/transactions.dart",
+                       "line":  31,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "0b5cdcce8914",
+                       "rule":  "perf/firestore-unbounded-read",
+                       "file":  "lib/sellerscreens/transactions.dart",
+                       "line":  108,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "00d5a04da975",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/customerscreens/cart.dart",
+                       "line":  165,
+                       "verdict":  "true",
+                       "note":  "checkout awaits product.reference.delete() per product in a for loop, independent [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "fbf3abef77ef",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/customerscreens/cart.dart",
+                       "line":  231,
+                       "verdict":  "true",
+                       "note":  "awaits a Firestore update per product in a for loop, independent [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "9112e14cb1ce",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/customerscreens/customer_pending_orders.dart",
+                       "line":  50,
+                       "verdict":  "true",
+                       "note":  "awaits a products subcollection query per booked cart in a for loop, independent, N+1 [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "7028c0b738b7",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/sellerscreens/add_product.dart",
+                       "line":  56,
+                       "verdict":  "unlabeled",
+                       "note":  ""
+                   },
+                   {
+                       "id":  "658a565b2a75",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/sellerscreens/seller_pending_bookings.dart",
+                       "line":  315,
+                       "verdict":  "true",
+                       "note":  "awaits product.reference.delete() per product in a for loop, independent [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "328af9362027",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/sellerscreens/seller_product_screen.dart",
+                       "line":  250,
+                       "verdict":  "true",
+                       "note":  "outer loop of nested loops that await an image delete per product and image, independent [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "16e60de08580",
+                       "rule":  "perf/sequential-await-in-loop",
+                       "file":  "lib/sellerscreens/seller_product_screen.dart",
+                       "line":  267,
+                       "verdict":  "true",
+                       "note":  "awaits a product delete per product in a for loop, independent [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "9396abf8f43f",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/customerscreens/cart.dart",
+                       "line":  688,
+                       "verdict":  "true",
+                       "note":  "product delete() in a UI callback without await or handling [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "3ec9c536013e",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/customerscreens/cart.dart",
+                       "line":  722,
+                       "verdict":  "unsure",
+                       "note":  "get().then(...) whose inner cart delete() is not awaited; cleanup code [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "d39e03e738f3",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/customerscreens/cart.dart",
+                       "line":  1254,
+                       "verdict":  "true",
+                       "note":  "delete() per product inside a for loop without await [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "438caa794845",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/customerscreens/cart.dart",
+                       "line":  1281,
+                       "verdict":  "true",
+                       "note":  "cart document delete() without await, then a snackbar [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "d47156b92904",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/customerscreens/customer_pending_orders.dart",
+                       "line":  99,
+                       "verdict":  "true",
+                       "note":  "cart set() without await inside the build path, runs when 15 minutes have passed [AI-suggested, not yet verified by author]"
+                   },
+                   {
+                       "id":  "6b07c5c102a5",
+                       "rule":  "perf/unawaited-write",
+                       "file":  "lib/customerscreens/product_details.dart",
+                       "line":  580,
+                       "verdict":  "true",
+                       "note":  "inside the then of a cart add(), cartDoc.collection(\u0027products\u0027).doc(...).set(...) is not awaited [AI-suggested, not yet verified by author]"
+                   }
+               ]
+}

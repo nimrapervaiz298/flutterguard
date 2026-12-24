@@ -22,8 +22,8 @@
       "unsure": 1
     },
     "perf/firestore-unbounded-read": {
-      "tp": 28,
-      "fp": 18,
+      "tp": 33,
+      "fp": 20,
       "unsure": 19
     },
     "perf/foreach-async-not-awaited": {
@@ -32,14 +32,14 @@
       "unsure": 0
     },
     "perf/sequential-await-in-loop": {
-      "tp": 14,
+      "tp": 20,
       "fp": 18,
       "unsure": 6
     },
     "perf/unawaited-write": {
-      "tp": 7,
+      "tp": 12,
       "fp": 0,
-      "unsure": 5
+      "unsure": 6
     },
     "secrets/hardcoded-secret": {
       "tp": 7,
