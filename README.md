@@ -21,7 +21,7 @@ Secret values are never printed. Reports contain the rule, the file and the line
 
 ## Requirements
 
-- Node.js 18 or newer
+- Node.js 22.12 or newer
 - For the `analyze` check: Flutter installed, and `flutter pub get` already run in the project
 
 ## Install and run
@@ -31,6 +31,10 @@ git clone https://github.com/nimrapervaiz298/flutterguard.git
 cd flutterguard
 npm install
 npx tsx src/index.ts report /path/to/your/flutter/project
+
+# optional: add a flutterguard command on this machine
+npm link
+flutterguard report /path/to/your/flutter/project
 ```
 
 ## Commands
