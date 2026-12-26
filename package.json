@@ -9,5 +9,11 @@
   },
   "scripts": {
     "accuracy": "tsx src/index.ts accuracy"
-  }
+  },
+  "name": "flutterguard",
+  "version": "0.1.0",
+  "bin": {
+    "flutterguard": "bin/flutterguard.js"
+  },
+  "private": true
 }
