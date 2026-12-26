@@ -1,5 +1,7 @@
 # FlutterGuard
 
+[![tests](https://github.com/nimrapervaiz298/flutterguard/actions/workflows/ci.yml/badge.svg)](https://github.com/nimrapervaiz298/flutterguard/actions/workflows/ci.yml)
+
 A command-line tool that scans a Flutter/Dart project for security, reliability and performance problems and prints one report.
 
 **Status: early and experimental.** The rules are heuristics, and measured precision is low (see [Accuracy](#accuracy)). Treat every finding as a hint to check, not as a verdict.
