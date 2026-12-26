@@ -1,2 +1,3 @@
 - 2026-12-26 CVV and full card number saved to Firestore (3nayet-Flutter lib/db/card.dart). 1 project, no rule yet.
 - 2026-12-26 Payment amount computed in the app (3nayet-Flutter lib/services/payment_service.dart). 1 project, no rule yet.
+- 2026-12-26 Firebase client key in inline FirebaseOptions (main.dart) is reported as a high secret (Ishteee-StallMart). 1 project, no fix yet.
