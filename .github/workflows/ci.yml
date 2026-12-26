@@ -1,15 +1,26 @@
-name: ci
-on: [push, pull_request]
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
 permissions:
   contents: read
+
 jobs:
   test:
-    runs-on: windows-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+          cache: npm
       - run: npm ci
       - run: npx tsc -p tsconfig.json
       - run: npx tsx --test test/*.test.ts
