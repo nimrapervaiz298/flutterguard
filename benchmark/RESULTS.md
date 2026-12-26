@@ -22,4 +22,4 @@ Projects measured: fyp, flutter-samples, chatdashboard, easyshop, collections, t
 - Known bugs detected: 5 of 6
   - gap (no rule yet): videocall: lib/presentaion/cubit/home/home_cubit.dart - call history streams the whole calls collection and filters by user on the client (line 86 comment says so; same in home_api.dart line 20 and getCallHistory line 125)
 
-Rules with no labels at all (accuracy unknown): perf/first-doc-write-unfiltered, secrets/firebase-config-key
+Rules with no labels at all (accuracy unknown): perf/first-doc-write-unfiltered, secrets/client-side-secret, secrets/firebase-config-key

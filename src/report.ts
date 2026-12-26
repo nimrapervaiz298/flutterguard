@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { findPerfInText, projectCollectionVariables, shouldCheckPerf } from "./perf";
 import { findRulesIssues } from "./firestore-rules";
+import { findClientSecretUse } from "./clientSecret";
 import { configureScanner, getScanner, readText, walk } from "./scanner";
 
 export const SCHEMA_VERSION = 1;
@@ -406,6 +407,24 @@ export function buildReport(
 
   timed("secrets", () => {
     deps.findSecrets(dir).forEach((h) => diagnostics.push(fromSecret(h, dir)));
+    for (const file of walk(dir)) {
+      if (!file.endsWith(".dart") || !shouldCheckPerf(file, dir)) continue;
+      for (const h of findClientSecretUse(readText(file))) {
+        diagnostics.push(makeDiagnostic({
+          rule: "secrets/client-side-secret",
+          category: "security",
+          severity: "medium",
+          confidence: "low",
+          source: "static",
+          message: "A server secret appears to be used inside the app",
+          location: { file: toPosix(path.relative(dir, file)), line: h.line },
+          evidence: `pattern: ${h.kind}`,
+          anchor: h.text,
+          why: "Anything the app uses can be extracted from the installed package.",
+          fix: "Move the signing or API call to a server or Cloud Function, and rotate the key.",
+        }));
+      }
+    }
   });
   timed("bloat", () => {
     deps.findBloat(dir, 80).forEach((b) => diagnostics.push(fromBloat(b, dir)));
