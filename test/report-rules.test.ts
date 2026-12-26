@@ -22,7 +22,7 @@ test("report includes firestore.rules findings and a firestore-rules check", () 
   const r = buildReport(dir, deps as any, { analyze: false });
   const d = r.diagnostics.filter((x) => x.rule === "firestore-rules/auth-only-write");
   assert.equal(d.length, 1);
-  assert.equal(d[0].location.file, "firestore.rules");
-  assert.equal(d[0].location.line, 3);
+  assert.equal(d[0].location?.file, "firestore.rules");
+  assert.equal(d[0].location?.line, 3);
   assert.ok(r.checks.some((c) => c.name === "firestore-rules" && c.status === "ok"));
 });
