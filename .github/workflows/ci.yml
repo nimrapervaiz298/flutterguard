@@ -1,18 +1,16 @@
-name: tests
-
-on:
-  push:
-    branches: [main]
-  pull_request:
-
+name: ci
+on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
-          cache: npm
       - run: npm ci
+      - run: npx tsc -p tsconfig.json
       - run: npx tsx --test test/*.test.ts
+        shell: bash
