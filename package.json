@@ -8,12 +8,16 @@
     "typescript": "^7.0.2"
   },
   "scripts": {
-    "accuracy": "tsx src/index.ts accuracy"
+    "accuracy": "tsx src/index.ts accuracy",
+    "test": "tsx --test test/*.test.ts"
   },
   "name": "flutterguard",
   "version": "0.1.0",
   "bin": {
     "flutterguard": "bin/flutterguard.js"
   },
-  "private": true
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  }
 }
