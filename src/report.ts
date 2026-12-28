@@ -576,6 +576,8 @@ export function registerReport(program: Command, deps: ReportDeps): void {
           show("Confirmed (fixed format, high confidence)", tiers.confirmed);
           show("Likely", tiers.likely);
           show("Hints (heuristics, often false alarms; see the Accuracy section of the README)", tiers.hints);
+          const hidden = report.diagnostics.length - tiers.confirmed.length - tiers.likely.length - tiers.hints.length;
+          if (hidden > 0) console.log(`\n${hidden} low/info finding(s) not listed; use --json to see them.`);
         }
 
         if (!FAIL_ORDER.includes(opts.failOn as Severity)) {
