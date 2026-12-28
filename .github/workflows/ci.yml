@@ -25,3 +25,10 @@ jobs:
       - run: npx tsc -p tsconfig.json
       - run: npx tsx --test test/*.test.ts
         shell: bash
+      - name: install the packed tool and run it
+        shell: bash
+        run: |
+          npm pack
+          npm install -g ./flutterguard-*.tgz
+          mkdir smoke
+          flutterguard report smoke --no-analyze
