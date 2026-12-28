@@ -20,6 +20,20 @@ test("text report says how many findings are not listed", () => {
   fs.mkdirSync(path.join(dir, "lib"));
   fs.writeFileSync(path.join(dir, "lib", "a.dart"), "Future<void> f(String uid) async {\n  await FirebaseFirestore.instance.collection('users').doc(uid).collection('cart').get();\n}\n");
   const out = execFileSync(process.execPath, [path.resolve("bin/flutterguard.js"), "report", dir, "--no-analyze"], { encoding: "utf8" });
-  assert.match(out, /1 low\/info finding\(s\) not listed; use --json/);
+  assert.match(out, /1 finding\(s\) not listed/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});
+
+test("more than 15 in a group are counted, and --all lists them", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fg-"));
+  fs.mkdirSync(path.join(dir, "lib"));
+  for (let i = 0; i < 17; i++) {
+    fs.writeFileSync(path.join(dir, "lib", "a" + i + ".dart"), "Future<void> f() async {\n  await FirebaseFirestore.instance.collection('products').get();\n}\n");
+  }
+  const run = (...extra: string[]) => execFileSync(process.execPath, [path.resolve("bin/flutterguard.js"), "report", dir, "--no-analyze", ...extra], { encoding: "utf8" });
+  assert.match(run(), /2 finding\(s\) not listed/);
+  const all = run("--all");
+  assert.equal(all.match(/perf\/firestore-unbounded-read/g)?.length, 17);
+  assert.doesNotMatch(all, /not listed/);
   fs.rmSync(dir, { recursive: true, force: true });
 });

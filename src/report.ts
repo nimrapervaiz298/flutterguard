@@ -98,9 +98,9 @@ export function makeDiagnostic(input: DiagnosticInput): Diagnostic {
  *   2 = a check (or the tool itself) failed, so the report is incomplete
  */
 /** Text-output tiers by confidence. Only medium and higher severity, at most 15 per tier. JSON and exit codes are not affected. */
-export function groupByConfidence(diagnostics: Diagnostic[]): { confirmed: Diagnostic[]; likely: Diagnostic[]; hints: Diagnostic[] } {
-  const shown = diagnostics.filter((d) => d.severity !== "info" && d.severity !== "low");
-  const pick = (c: string) => shown.filter((d) => d.confidence === c).slice(0, 15);
+export function groupByConfidence(diagnostics: Diagnostic[], all = false): { confirmed: Diagnostic[]; likely: Diagnostic[]; hints: Diagnostic[] } {
+  const shown = all ? diagnostics : diagnostics.filter((d) => d.severity !== "info" && d.severity !== "low");
+  const pick = (c: string) => shown.filter((d) => d.confidence === c).slice(0, all ? undefined : 15);
   return { confirmed: pick("high"), likely: pick("medium"), hints: pick("low") };
 }
 
@@ -522,13 +522,14 @@ export function registerReport(program: Command, deps: ReportDeps): void {
     .alias("scan")
     .description("run all checks and print a report. Exit code: 0 clean, 1 high/critical findings, 2 a check or the tool failed")
     .option("--no-analyze", "skip flutter analyze (faster)")
+    .option("--all", "list every finding in the text report")
     .option("--json", "print the full report as JSON")
     .option("--out <file>", "write the JSON report to a file")
     .option("--max-file-kb <n>", "skip files larger than this many KB", "1000")
     .option("--stable", "omit timestamps, timings and absolute paths so two runs print identical JSON")
     .option("--fail-on <severity>", "exit 1 when a finding has this severity or higher (critical, high, medium, low, info)", "high")
     .option("--min-confidence <level>", "only count findings of this confidence or higher for the exit code (high, medium, low)", "low")
-    .action((dir: string, opts: { analyze: boolean; json?: boolean; out?: string; maxFileKb: string; stable?: boolean; failOn: string; minConfidence: string }) => {
+    .action((dir: string, opts: { analyze: boolean; json?: boolean; out?: string; maxFileKb: string; stable?: boolean; all?: boolean; failOn: string; minConfidence: string }) => {
       try {
         const kb = Number(opts.maxFileKb);
         if (!Number.isFinite(kb) || kb <= 0) throw new Error("--max-file-kb must be a positive number");
@@ -562,7 +563,7 @@ export function registerReport(program: Command, deps: ReportDeps): void {
             .filter((c) => c.status === "skipped")
             .forEach((c) => console.log(`Check skipped: ${c.name} (${c.reason})`));
 
-          const tiers = groupByConfidence(report.diagnostics);
+          const tiers = groupByConfidence(report.diagnostics, opts.all);
           const show = (title: string, items: Diagnostic[]) => {
             if (!items.length) return;
             console.log(`\n${title}:`);
@@ -577,7 +578,7 @@ export function registerReport(program: Command, deps: ReportDeps): void {
           show("Likely", tiers.likely);
           show("Hints (heuristics, often false alarms; see the Accuracy section of the README)", tiers.hints);
           const hidden = report.diagnostics.length - tiers.confirmed.length - tiers.likely.length - tiers.hints.length;
-          if (hidden > 0) console.log(`\n${hidden} low/info finding(s) not listed; use --json to see them.`);
+          if (hidden > 0) console.log(`\n${hidden} finding(s) not listed (low/info, or more than 15 in a group); use --all to see them.`);
         }
 
         if (!FAIL_ORDER.includes(opts.failOn as Severity)) {

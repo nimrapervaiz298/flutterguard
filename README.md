@@ -42,6 +42,7 @@ flutterguard report /path/to/your/flutter/project
 ```text
 report <dir>   run every check and print one report (alias: scan)
   --no-analyze      skip flutter analyze (much faster)
+  --all             list every finding in the text report
   --json            print the full report as JSON
   --out <file>      also write the JSON report to a file
   --stable          leave out timestamps, timings and absolute paths,
@@ -86,7 +87,7 @@ A check that was skipped on purpose (`--no-analyze`) or does not apply (not a Fl
 
 ## Confidence tiers
 
-The text report groups findings by confidence: **Confirmed** (a fixed, recognisable key format), **Likely**, and **Hints** (heuristics that are often false alarms). Only findings of medium severity or higher are listed in the text report; the JSON report has everything.
+The text report groups findings by confidence: **Confirmed** (a fixed, recognisable key format), **Likely**, and **Hints** (heuristics that are often false alarms). Only findings of medium severity or higher are listed in the text report, at most 15 per group, unless `--all` is given; the JSON report has everything.
 
 Confidence is not a measured precision. `high` on a secret means the key has a recognisable format; the 7 true secrets labels so far are one Google Maps key repeated in mini-project-2 and one server API key in sealed5-rentit, both labelled weak because their restrictions are unknown; they come from 2 projects of the 30 benchmark projects. `unbounded-read` is a hint (Likely only when the collection is named messages, chats, posts, sessions or calls; that name list was written after reading the author labels, so it is not a measured improvement) because its measured precision is only about 58-62%. By default confidence does not change the exit code: `--fail-on` looks at severity only. With `--min-confidence`, only findings of that confidence or higher count.
 
