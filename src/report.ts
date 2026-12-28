@@ -569,6 +569,8 @@ export function registerReport(program: Command, deps: ReportDeps): void {
             items.forEach((d) => {
               const loc = d.location ? `${d.location.file}:${d.location.line}` : "";
               console.log(`  [${d.severity}/${d.confidence}] ${d.rule}  ${loc}`);
+              console.log(`      ${d.message}`);
+              if (d.fix) console.log(`      Fix: ${d.fix}`);
             });
           };
           show("Confirmed (fixed format, high confidence)", tiers.confirmed);
