@@ -26,6 +26,15 @@ Secret values are never printed. Reports contain the rule, the file and the line
 
 ## Install and run
 
+Quick install (needs Node.js 22.12 or newer and Git):
+
+```bash
+npm install -g github:nimrapervaiz298/flutterguard
+flutterguard report /path/to/your/flutter/project
+```
+
+Or run it from a clone:
+
 ```bash
 git clone https://github.com/nimrapervaiz298/flutterguard.git
 cd flutterguard
