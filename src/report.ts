@@ -6,6 +6,7 @@ import { findPerfInText, projectCollectionVariables, shouldCheckPerf } from "./p
 import { findRulesIssues } from "./firestore-rules";
 import { findClientSecretUse } from "./clientSecret";
 import { isUserSubcollectionRead } from "./userSubcollection";
+import { onlyAwaitsFutureWait } from "./parallelLoop";
 import { configureScanner, getScanner, readText, walk } from "./scanner";
 
 export const SCHEMA_VERSION = 1;
@@ -435,6 +436,7 @@ export function buildReport(
     for (const file of walk(dir)) {
       if (!shouldCheckPerf(file, dir)) continue;
       for (const f of findPerfInText(readText(file), known)) {
+        if (f.rule === "sequential-await-in-loop" && onlyAwaitsFutureWait(readText(file), f.line)) continue;
         const d = fromPerf(f, file, dir);
         if (f.rule === "firestore-unbounded-read" && isUserSubcollectionRead(readText(file), f.line)) d.severity = "low";
         diagnostics.push(d);
