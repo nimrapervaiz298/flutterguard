@@ -37,3 +37,10 @@ test("more than 15 in a group are counted, and --all lists them", () => {
   assert.doesNotMatch(all, /not listed/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("a folder without Dart files gets a warning", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fg-"));
+  const out = execFileSync(process.execPath, [path.resolve("bin/flutterguard.js"), "report", dir, "--no-analyze"], { encoding: "utf8" });
+  assert.match(out, /WARNING: no Dart files found/);
+  fs.rmSync(dir, { recursive: true, force: true });
+});

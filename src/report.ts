@@ -554,6 +554,7 @@ export function registerReport(program: Command, deps: ReportDeps): void {
           if (sc.unreadableDirs) skipped.push(`${sc.unreadableDirs} unreadable folder(s)`);
           if (sc.symlinksSkipped) skipped.push(`${sc.symlinksSkipped} symlink(s)`);
           console.log(`Scanned ${sc.filesListed} file(s)` + (skipped.length ? `; skipped: ${skipped.join(", ")}` : ""));
+          if (!walk(dir).some((f) => f.endsWith(".dart"))) console.log("WARNING: no Dart files found. Check that this is your Flutter project folder.");
           console.log("By severity: " + SEVERITY_ORDER.map((k) => `${k} ${s.bySeverity[k]}`).join(", "));
           console.log("By category: " + CATEGORIES.map((k) => `${k} ${s.byCategory[k]}`).join(", "));
           report.checks
