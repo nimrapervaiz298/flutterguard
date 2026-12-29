@@ -389,7 +389,7 @@ export interface ReportDeps {
 export function buildReport(
   dir: string,
   deps: ReportDeps,
-  opts: { analyze: boolean },
+  opts: { analyze: boolean; only?: string },
 ): Report {
   const t0 = Date.now();
   const scanner = getScanner(dir); // throws a clear error if the folder does not exist
@@ -490,6 +490,7 @@ export function buildReport(
     if (n > 1) d.id = sha(`${d.id}#${n}`);
   }
 
+  if (opts.only) for (let i = diagnostics.length - 1; i >= 0; i--) if (!diagnostics[i].rule.startsWith(opts.only + "/")) diagnostics.splice(i, 1);
   const beforeIgnore = diagnostics.length;
   for (let i = diagnostics.length - 1; i >= 0; i--) if (isIgnored(diagnostics[i], dir)) diagnostics.splice(i, 1);
 
@@ -529,19 +530,21 @@ export function registerReport(program: Command, deps: ReportDeps): void {
     .description("run all checks and print a report. Exit code: 0 clean, 1 high/critical findings, 2 a check or the tool failed")
     .option("--no-analyze", "skip flutter analyze (faster)")
     .option("--all", "list every finding in the text report")
+    .option("--only <group>", "report one group only (secrets, bloat, perf, firestore-rules)")
     .option("--json", "print the full report as JSON")
     .option("--out <file>", "write the JSON report to a file")
     .option("--max-file-kb <n>", "skip files larger than this many KB", "1000")
     .option("--stable", "omit timestamps, timings and absolute paths so two runs print identical JSON")
     .option("--fail-on <severity>", "exit 1 when a finding has this severity or higher (critical, high, medium, low, info)", "high")
     .option("--min-confidence <level>", "only count findings of this confidence or higher for the exit code (high, medium, low)", "low")
-    .action((dir: string, opts: { analyze: boolean; json?: boolean; out?: string; maxFileKb: string; stable?: boolean; all?: boolean; failOn: string; minConfidence: string }) => {
+    .action((dir: string, opts: { analyze: boolean; json?: boolean; out?: string; maxFileKb: string; stable?: boolean; all?: boolean; only?: string; failOn: string; minConfidence: string }) => {
       try {
         const kb = Number(opts.maxFileKb);
         if (!Number.isFinite(kb) || kb <= 0) throw new Error("--max-file-kb must be a positive number");
         configureScanner({ maxFileBytes: Math.round(kb * 1024) });
 
-        const report = buildReport(dir, deps, { analyze: opts.analyze });
+        if (opts.only && !["secrets", "bloat", "perf", "firestore-rules"].includes(opts.only)) throw new Error("--only must be one of: secrets, bloat, perf, firestore-rules");
+        const report = buildReport(dir, deps, { analyze: opts.analyze, only: opts.only });
         const shown = opts.stable ? stabilizeReport(report) : report;
 
         if (opts.out) {
@@ -562,6 +565,7 @@ export function registerReport(program: Command, deps: ReportDeps): void {
           console.log(`Scanned ${sc.filesListed} file(s)` + (skipped.length ? `; skipped: ${skipped.join(", ")}` : ""));
           if (!walk(dir).some((f) => f.endsWith(".dart"))) console.log("WARNING: no Dart files found. Check that this is your Flutter project folder.");
           if (report.ignored) console.log(`Ignored by flutterguard-ignore comments: ${report.ignored}`);
+          if (opts.only) console.log(`Showing only: ${opts.only} (other findings are not counted)`);
           console.log("By severity: " + SEVERITY_ORDER.map((k) => `${k} ${s.bySeverity[k]}`).join(", "));
           console.log("By category: " + CATEGORIES.map((k) => `${k} ${s.byCategory[k]}`).join(", "));
           report.checks

@@ -52,6 +52,7 @@ flutterguard report /path/to/your/flutter/project
 report <dir>   run every check and print one report (alias: scan)
   --no-analyze      skip flutter analyze (much faster)
   --all             list every finding in the text report
+  --only <group>    report one group only: secrets, bloat, perf or firestore-rules (the exit code counts only that group)
   --json            print the full report as JSON
   --out <file>      also write the JSON report to a file
   --stable          leave out timestamps, timings and absolute paths,
