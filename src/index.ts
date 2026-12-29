@@ -16,7 +16,7 @@ const LANGS: Record<string, string> = {
   ".kt": "Kotlin", ".swift": "Swift",
 };
 
-const program = new Command().name("flutterguard");
+const program = new Command().name("flutterguard").version(require("../package.json").version);
 
 program.command("check <dir>").action((dir: string) => {
   const stats: Record<string, { files: number; lines: number }> = {};

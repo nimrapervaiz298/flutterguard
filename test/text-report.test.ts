@@ -44,3 +44,9 @@ test("a folder without Dart files gets a warning", () => {
   assert.match(out, /WARNING: no Dart files found/);
   fs.rmSync(dir, { recursive: true, force: true });
 });
+
+test("--version prints the package version", () => {
+  const expected = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
+  const out = execFileSync(process.execPath, [path.resolve("bin/flutterguard.js"), "--version"], { encoding: "utf8" });
+  assert.equal(out.trim(), expected);
+});
