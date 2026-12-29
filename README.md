@@ -102,6 +102,17 @@ Confidence is not a measured precision. `high` on a secret means the key has a r
 
 No rule is "supported" yet. We would call a rule supported only with 30 or more independent labels at 80% precision or better, checked on a sealed set. No rule meets that today, so treat every finding as a hint, including the Confirmed tier: that tier means a recognisable key format, not a measured precision. The current numbers are in `benchmark/RESULTS.md`.
 
+## Ignoring a finding
+
+If you checked a finding and it is fine, put this comment above the statement, with the rule name from the report:
+
+```dart
+// flutterguard-ignore: perf/firestore-unbounded-read
+final s = await db.collection('categories').get();
+```
+
+Only that rule is hidden, only for that statement. Ignored findings do not count for the exit code, and the report says how many were ignored.
+
 ## Safety
 
 - The scanner never reads outside the project folder and does not follow symlinks.

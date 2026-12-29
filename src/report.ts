@@ -7,6 +7,7 @@ import { findRulesIssues } from "./firestore-rules";
 import { findClientSecretUse } from "./clientSecret";
 import { isUserSubcollectionRead } from "./userSubcollection";
 import { onlyAwaitsFutureWait } from "./parallelLoop";
+import { isIgnored } from "./ignore";
 import { configureScanner, getScanner, readText, walk } from "./scanner";
 
 export const SCHEMA_VERSION = 1;
@@ -66,6 +67,7 @@ export interface Report {
     byCategory: Record<Category, number>;
   };
   checks: CheckStatus[];
+  ignored?: number; // findings hidden by flutterguard-ignore comments
   diagnostics: Diagnostic[];
 }
 
@@ -488,6 +490,9 @@ export function buildReport(
     if (n > 1) d.id = sha(`${d.id}#${n}`);
   }
 
+  const beforeIgnore = diagnostics.length;
+  for (let i = diagnostics.length - 1; i >= 0; i--) if (isIgnored(diagnostics[i], dir)) diagnostics.splice(i, 1);
+
   const rank = (s: Severity) => SEVERITY_ORDER.indexOf(s);
   diagnostics.sort(
     (a, b) =>
@@ -511,6 +516,7 @@ export function buildReport(
     durationMs: Date.now() - t0,
     scan: { ...scanner.stats, maxFileBytes: scanner.options.maxFileBytes },
     summary: { total: diagnostics.length, bySeverity, byCategory },
+    ignored: beforeIgnore - diagnostics.length || undefined,
     checks,
     diagnostics,
   };
@@ -555,6 +561,7 @@ export function registerReport(program: Command, deps: ReportDeps): void {
           if (sc.symlinksSkipped) skipped.push(`${sc.symlinksSkipped} symlink(s)`);
           console.log(`Scanned ${sc.filesListed} file(s)` + (skipped.length ? `; skipped: ${skipped.join(", ")}` : ""));
           if (!walk(dir).some((f) => f.endsWith(".dart"))) console.log("WARNING: no Dart files found. Check that this is your Flutter project folder.");
+          if (report.ignored) console.log(`Ignored by flutterguard-ignore comments: ${report.ignored}`);
           console.log("By severity: " + SEVERITY_ORDER.map((k) => `${k} ${s.bySeverity[k]}`).join(", "));
           console.log("By category: " + CATEGORIES.map((k) => `${k} ${s.byCategory[k]}`).join(", "));
           report.checks
