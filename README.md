@@ -2,6 +2,8 @@
 
 [![tests](https://github.com/nimrapervaiz298/flutterguard/actions/workflows/ci.yml/badge.svg)](https://github.com/nimrapervaiz298/flutterguard/actions/workflows/ci.yml)
 
+> **Experimental.** Precision and recall are not established. Most accuracy labels come from the author, many of them AI-suggested, and several rules often give false alarms. Check every finding yourself. See [Accuracy](#accuracy).
+
 A command-line tool that scans a Flutter/Dart project for security, reliability and performance problems and prints one report.
 
 **Status: early and experimental.** The rules are heuristics, and measured precision is low (see [Accuracy](#accuracy)). Treat every finding as a hint to check, not as a verdict.
